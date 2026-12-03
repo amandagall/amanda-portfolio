@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wing Woman Travel: Amanda Gall</title>
+<meta name="description" content="Board 03: Wing Woman Travel. A group trip planning app that fixes the dynamic, not just the spreadsheet. Every traveller answers their own questions, and nobody ends up a passenger.">
+<meta property="og:title" content="Wing Woman Travel: Amanda Gall">
+<meta property="og:description" content="The fifth friend on every group trip. Every traveller answers their own questions, and nobody ends up a passenger.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@10..48,75..100,200..800&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --sand:#F0EBE3;
+  --ink:#1F3340;
+  --glass:#6B9E9B;
+  --foam:#D6E8E4;
+  --drift:#B5A99A;
+  --kelp:#4A5A45;
+
+  --f-display:'Bricolage Grotesque', sans-serif;
+  --f-body:'Newsreader', Georgia, serif;
+  --t-h1:clamp(2.6rem, 7vw, 5.6rem);
+  --t-h2:clamp(2.1rem, 5.2vw, 3.4rem);
+  --t-h3:clamp(1.5rem, 3vw, 2.1rem);
+  --t-body:clamp(1.05rem, 0.95rem + 0.35vw, 1.2rem);
+  --t-note:0.72rem;
+
+  --space-section:clamp(4.5rem, 10vw, 8rem);
+  --gutter:clamp(1.25rem, 4vw, 3rem);
+  --content:min(1180px, 100% - 2*var(--gutter));
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{
+  background:var(--sand);color:var(--ink);
+  font-family:var(--f-body);font-size:var(--t-body);font-weight:400;line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--foam);color:var(--ink)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--glass);outline-offset:4px;border-radius:2px}
+h1,h2,h3{
+  font-family:var(--f-display);font-variation-settings:'wdth' 86;font-weight:760;
+  line-height:0.98;letter-spacing:-0.015em;text-transform:uppercase;
+}
+p{max-width:34em;text-wrap:pretty}
+.note{
+  font-family:var(--f-display);font-variation-settings:'wdth' 94;font-weight:520;
+  font-size:var(--t-note);letter-spacing:0.16em;text-transform:uppercase;color:var(--drift);
+  line-height:1.7;
+}
+
+/* nav */
+.nav{
+  position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
+  padding:1rem var(--gutter);background:color-mix(in srgb, var(--sand) 90%, transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 1px 0 color-mix(in srgb, var(--drift) 45%, transparent);
+}
+.brand{
+  font-family:var(--f-display);font-weight:740;font-variation-settings:'wdth' 86;
+  text-transform:uppercase;letter-spacing:0.02em;font-size:1rem;
+}
+.back{
+  font-family:var(--f-display);font-weight:540;font-size:0.82rem;
+  letter-spacing:0.1em;text-transform:uppercase;color:var(--glass);
+}
+.back:hover{text-decoration:underline}
+
+/* layout */
+.wrap{width:var(--content);margin-inline:auto}
+.rule{border:0;border-top:1px solid var(--drift);opacity:.55}
+
+/* page header */
+.page-head{padding:clamp(3.5rem,9vw,7rem) 0 clamp(2rem,5vw,3rem)}
+.page-head .kicker{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
+.mini-board{
+  width:14px;height:42px;background:var(--glass);position:relative;
+  border-radius:50% 50% 3px 3px / 22% 22% 2% 2%;
+}
+.mini-board::after{
+  content:'';position:absolute;left:50%;top:6%;bottom:4%;width:1px;transform:translateX(-50%);
+  background:color-mix(in srgb, var(--ink) 28%, var(--glass));
+}
+.page-head h1{font-size:clamp(2.6rem,6vw,4.8rem);max-width:11em;margin-top:1rem;line-height:.94}
+.page-head .brandline{
+  margin-top:1rem;font-family:var(--f-display);font-weight:560;font-size:.85rem;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--kelp);
+}
+.page-head .lede{
+  margin-top:1.4rem;font-size:clamp(1.1rem,1rem+0.5vw,1.4rem);line-height:1.55;max-width:34em;
+  color:color-mix(in srgb, var(--ink) 88%, var(--drift));
+}
+.facts{
+  display:flex;flex-wrap:wrap;gap:.6rem 2.4rem;margin-top:clamp(1.8rem,4vw,2.6rem);
+}
+.facts div{display:flex;flex-direction:column;gap:.15rem}
+.facts strong{
+  font-family:var(--f-display);font-weight:680;font-variation-settings:'wdth' 86;
+  text-transform:uppercase;font-size:1rem;letter-spacing:.02em;
+}
+
+/* opening: copy beside the hero shot */
+.opening{
+  width:var(--content);margin-inline:auto;display:grid;grid-template-columns:1fr;
+  gap:clamp(2rem,5vw,4rem);align-items:center;
+  padding:clamp(3rem,8vw,6rem) 0 clamp(2.5rem,6vw,4.5rem);
+}
+@media (min-width:960px){.opening{grid-template-columns:1.05fr 1fr}}
+.opening .page-head{padding:0}
+.hero-shot img{
+  width:100%;border-radius:4px;
+  box-shadow:0 24px 50px -30px color-mix(in srgb, var(--ink) 55%, transparent);
+}
+figcaption{
+  margin-top:.7rem;font-size:.85rem;font-style:italic;max-width:none;
+  color:color-mix(in srgb, var(--ink) 72%, var(--drift));
+}
+
+/* sections */
+.ps-section{padding:clamp(3rem,7vw,5.5rem) 0;scroll-margin-top:5.5rem}
+.ps-section--foam{background:var(--foam)}
+.ps-kicker{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.ps-num{font-family:var(--f-display);font-weight:680;color:var(--glass);font-size:.85rem;letter-spacing:.08em}
+.ps-section h2{font-size:var(--t-h3);margin-top:.6rem;max-width:18em}
+.ps-lede{
+  margin-top:1rem;font-style:italic;font-size:clamp(1.05rem,1rem+0.3vw,1.25rem);max-width:36em;
+  color:color-mix(in srgb, var(--ink) 88%, var(--drift));
+}
+
+/* photo grids */
+.shots{display:grid;grid-template-columns:1fr;gap:clamp(1.2rem,3vw,2rem);margin-top:clamp(2rem,4vw,2.8rem)}
+@media (min-width:760px){
+  .shots--two{grid-template-columns:1fr 1fr;align-items:start}
+  .shots--wide-left{grid-template-columns:1.45fr 1fr;align-items:start}
+}
+.shots img{
+  width:100%;border-radius:4px;
+  border:1px solid color-mix(in srgb, var(--drift) 45%, transparent);
+  box-shadow:0 14px 30px -20px color-mix(in srgb, var(--ink) 45%, transparent);
+}
+.shots a{display:block;cursor:zoom-in}
+
+/* intentions list */
+.intent{margin-top:clamp(2.2rem,5vw,3.4rem)}
+.intent-row{
+  display:grid;grid-template-columns:1fr;gap:.5rem;
+  padding-block:clamp(1.3rem,3vw,2rem);
+  border-top:1px solid color-mix(in srgb, var(--drift) 60%, transparent);
+}
+.intent-row:last-child{border-bottom:1px solid color-mix(in srgb, var(--drift) 60%, transparent)}
+@media (min-width:880px){
+  .intent-row{grid-template-columns:repeat(12,1fr);gap:2rem}
+  .intent-row dt{grid-column:1/5}
+  .intent-row dd{grid-column:5/12}
+}
+.intent-row dt{
+  font-family:var(--f-display);font-weight:680;font-variation-settings:'wdth' 86;
+  text-transform:uppercase;font-size:clamp(1.05rem,2vw,1.4rem);letter-spacing:-0.01em;line-height:1.1;
+}
+.intent-row dt .note{display:block;margin-bottom:.35rem}
+.intent-row dd{font-size:clamp(1.02rem,.95rem+.3vw,1.15rem)}
+
+/* decision table */
+.table-wrap{margin-top:clamp(1.8rem,3.5vw,2.4rem);overflow-x:auto;border:1px solid color-mix(in srgb, var(--drift) 60%, transparent);border-radius:4px}
+.decision-table{width:100%;border-collapse:collapse;min-width:640px;background:color-mix(in srgb, var(--sand) 40%, white)}
+.decision-table th,.decision-table td{
+  text-align:left;padding:.7rem .9rem;font-size:.9rem;line-height:1.45;
+  border-bottom:1px solid color-mix(in srgb, var(--drift) 40%, transparent);vertical-align:top;
+}
+.decision-table thead th{
+  font-family:var(--f-display);font-weight:640;font-size:.72rem;letter-spacing:.06em;
+  text-transform:uppercase;background:color-mix(in srgb, var(--foam) 70%, var(--sand));
+  border-bottom:1.5px solid var(--glass);
+}
+.decision-table tbody th[scope="row"]{
+  font-family:var(--f-display);font-weight:600;font-size:.82rem;white-space:nowrap;
+}
+.decision-table tbody tr:last-child th,.decision-table tbody tr:last-child td{border-bottom:none}
+.verdict{font-family:var(--f-display);font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.verdict--yes{color:var(--glass)}
+.verdict--no{color:var(--drift)}
+
+/* collections */
+.collections{
+  list-style:none;display:grid;grid-template-columns:1fr;gap:0;
+  margin-top:clamp(1.6rem,3vw,2.2rem);
+}
+@media (min-width:720px){.collections{grid-template-columns:1fr 1fr;column-gap:2.5rem}}
+.collections li{
+  padding:.85rem 0;border-top:1px solid color-mix(in srgb, var(--drift) 55%, transparent);
+  display:flex;flex-direction:column;gap:.15rem;
+}
+.collections strong{
+  font-family:var(--f-display);font-weight:680;font-variation-settings:'wdth' 86;
+  text-transform:uppercase;font-size:.98rem;letter-spacing:.02em;
+}
+.collections span{font-size:.95rem;color:color-mix(in srgb, var(--ink) 78%, var(--drift))}
+
+footer.ps-foot{padding:clamp(3rem,7vw,4.5rem) 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.2rem;align-items:baseline}
+footer.ps-foot p{font-style:italic;color:color-mix(in srgb, var(--ink) 75%, var(--drift))}
+footer.ps-foot a.inline{color:var(--glass);text-decoration:underline}
+
+/* ---- Self Check-In shared blocks ---- */
+.sms{
+  background:#FDFDFB;border-radius:18px;width:100%;
+  padding:clamp(1.1rem,2.5vw,1.6rem);max-width:420px;
+  display:flex;flex-direction:column;gap:.65rem;
+  box-shadow:0 24px 60px -30px rgba(0,0,0,.55);
+}
+.sms .stamp{text-align:center;margin-block:.2rem;color:#9A9A98}
+.bubble{
+  font-family:var(--f-body);font-size:.95rem;line-height:1.45;max-width:88%;
+  padding:.65rem .95rem;border-radius:18px;
+}
+.bubble.in{background:#ECECEE;color:#1F2933;align-self:flex-start;border-bottom-left-radius:5px}
+.bubble.out{background:#0A84FF;color:#fff;align-self:flex-end;border-bottom-right-radius:5px;letter-spacing:.04em}
+
+/* how it works steps */
+.steps{list-style:none;display:grid;grid-template-columns:1fr;gap:0;margin-top:clamp(2rem,4vw,2.8rem);counter-reset:step}
+@media (min-width:880px){.steps{grid-template-columns:repeat(3,1fr);column-gap:2.5rem}}
+.steps li{padding:1.2rem 0;border-top:1.5px solid var(--glass);display:flex;flex-direction:column;gap:.5rem}
+.steps strong{
+  font-family:var(--f-display);font-weight:680;font-variation-settings:'wdth' 86;
+  text-transform:uppercase;font-size:1.05rem;letter-spacing:.01em;line-height:1.15;
+}
+.steps span{font-size:1rem;color:color-mix(in srgb, var(--ink) 82%, var(--drift))}
+
+/* pipeline */
+.pipeline{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;margin-top:clamp(1.8rem,3.5vw,2.4rem);align-items:center}
+.pipeline li{
+  font-family:var(--f-display);font-weight:600;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;
+  background:var(--sand);border:1px solid color-mix(in srgb, var(--drift) 60%, transparent);
+  border-radius:2px;padding:.55rem .8rem;display:flex;flex-direction:column;gap:.1rem;
+}
+.pipeline li small{font-family:var(--f-body);font-weight:400;font-size:.8rem;letter-spacing:0;text-transform:none;color:color-mix(in srgb, var(--ink) 72%, var(--drift))}
+.pipeline .arrow{background:none;border:0;padding:0;color:var(--glass);font-size:1rem}
+
+/* phone screenshots */
+.shots--four{grid-template-columns:1fr 1fr}
+@media (min-width:900px){.shots--four{grid-template-columns:repeat(4,1fr)}}
+
+/* palette */
+.swatches{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:clamp(1.8rem,3.5vw,2.4rem)}
+.swatch{display:flex;align-items:center;gap:.7rem}
+.swatch i{width:42px;height:42px;border-radius:50%;border:1px solid color-mix(in srgb, var(--drift) 60%, transparent)}
+.swatch span{display:flex;flex-direction:column;line-height:1.3;font-size:.9rem}
+.swatch b{font-family:var(--f-display);font-weight:640;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+
+/* lessons */
+.lessons{list-style:none;margin-top:clamp(1.8rem,3.5vw,2.4rem);display:grid;gap:0}
+@media (min-width:880px){.lessons{grid-template-columns:1fr 1fr;column-gap:2.5rem}}
+.lessons li{padding:1rem 0;border-top:1px solid color-mix(in srgb, var(--drift) 55%, transparent);display:flex;flex-direction:column;gap:.3rem}
+.lessons strong{font-family:var(--f-display);font-weight:680;font-variation-settings:'wdth' 86;text-transform:uppercase;font-size:.98rem;letter-spacing:.02em}
+.lessons span{font-size:.98rem;color:color-mix(in srgb, var(--ink) 80%, var(--drift))}
+.see-how{display:inline-block;margin-top:.4rem;font-family:var(--f-display);font-weight:600;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--glass)}
+.see-how:hover{text-decoration:underline}
+.cta{
+  display:inline-block;margin-top:clamp(1.6rem,3vw,2.2rem);
+  font-family:var(--f-display);font-weight:640;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink);border:1.5px solid var(--glass);padding:.85rem 1.4rem;border-radius:2px;
+  transition:background .3s ease,transform .3s ease;
+}
+.cta:hover,.cta:focus-visible{background:var(--glass);transform:translateY(-2px)}
+
+/* ---- In-the-bay + Wing Woman additions ---- */
+.mini-board--bay{
+  background:repeating-linear-gradient(-45deg, transparent 0 3px, color-mix(in srgb, var(--kelp) 35%, transparent) 3px 4px);
+  border:1.5px solid var(--kelp);
+}
+.mini-board--bay::after{background:color-mix(in srgb, var(--kelp) 55%, transparent)}
+.picks{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:clamp(1.6rem,3vw,2.2rem)}
+.picks span{
+  font-family:var(--f-display);font-weight:560;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;
+  border:1px solid color-mix(in srgb, var(--drift) 60%, transparent);border-radius:2px;padding:.5rem .8rem;
+  color:color-mix(in srgb, var(--ink) 70%, var(--drift));
+}
+.picks span.live{border-color:var(--glass);color:var(--ink);background:color-mix(in srgb, var(--glass) 18%, transparent)}
+.picks span.next{border-style:dashed;border-color:var(--kelp);color:var(--kelp)}
+.legend{margin-top:1rem;font-size:.9rem;font-style:italic;color:color-mix(in srgb, var(--ink) 72%, var(--drift))}
+.status-grid{display:grid;grid-template-columns:1fr;gap:clamp(1.5rem,3vw,2.5rem);margin-top:clamp(1.8rem,3.5vw,2.4rem)}
+@media (min-width:880px){.status-grid{grid-template-columns:1fr 1fr}}
+.status-grid h3{font-size:1rem;letter-spacing:.02em}
+.status-grid ul{list-style:none;margin-top:.6rem}
+.status-grid li{padding:.55rem 0;border-top:1px solid color-mix(in srgb, var(--drift) 55%, transparent);font-size:1rem}
+
+
+.hero-phone{
+  background:linear-gradient(160deg,#14457F 0%,#0D2744 100%);border-radius:4px;
+  padding:clamp(2rem,5vw,3.4rem) clamp(1.2rem,4vw,2.4rem);
+  box-shadow:0 24px 50px -30px color-mix(in srgb, var(--ink) 55%, transparent);
+  display:flex;justify-content:center;
+}
+.ww-phone{
+  width:100%;max-width:300px;background:#F7F4EC;color:#0D2744;border-radius:34px;
+  padding:2.2rem 1.25rem 1.6rem;position:relative;
+  box-shadow:0 0 0 8px #081a30,0 30px 60px -25px rgba(0,0,0,.7);
+}
+.ww-notch{position:absolute;top:.7rem;left:50%;transform:translateX(-50%);width:72px;height:6px;border-radius:6px;background:#0D2744;opacity:.85}
+.ww-tag{font-family:var(--f-display);font-weight:700;font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:#14457F;max-width:none}
+.ww-h{font-family:var(--f-display);font-variation-settings:'wdth' 80;font-weight:760;font-size:1.65rem;line-height:1.02;margin-top:.7rem;max-width:none;text-transform:uppercase;letter-spacing:-.01em}
+.ww-sub{font-size:.92rem;line-height:1.4;margin:.6rem 0 1.1rem;color:#2c4566;max-width:none}
+.ww-opt{border:1.5px solid color-mix(in srgb,#14457F 35%,transparent);border-radius:14px;padding:.7rem .85rem;margin-top:.55rem;display:flex;flex-direction:column;gap:.15rem}
+.ww-opt b{font-family:var(--f-display);font-weight:640;font-size:.84rem;line-height:1.2}
+.ww-opt span{font-size:.78rem;line-height:1.3;color:#3d5576}
+.ww-opt--on{background:#14457F;border-color:#14457F;color:#F7F4EC}
+.ww-opt--on span{color:#d6deea}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Primary">
+  <a class="brand" href="index.html">Amanda Gall</a>
+  <a class="back" href="index.html#rack">&larr; Back to the rack</a>
+</nav>
+
+<div class="opening">
+<header class="page-head">
+  <div class="kicker">
+    <span class="mini-board mini-board--bay" aria-hidden="true"></span>
+    <span class="note">Board 03 · In the bay</span>
+  </div>
+  <h1>Wing Woman Travel.</h1>
+  <p class="brandline">Co-founded with Alicia · The fifth friend on every group trip</p>
+  <p class="lede">Group trips fail in the group chat. One person ends up dragging the plan
+  over the line while everyone else reacts, and the budget and preference fights surface at
+  booking, or worse, mid-trip. Wing Woman Travel fixes the dynamic, not just the spreadsheet:
+  every traveller answers their own questions on their own phone, the organizer sets the
+  parameters, and nobody ends up a passenger.</p>
+  <div class="facts">
+    <div><span class="note">The crew</span><strong>4 to 6 friends</strong></div>
+    <div><span class="note">The trip</span><strong>2 to 3 days</strong></div>
+    <div><span class="note">Platform</span><strong>Mobile only</strong></div>
+    <div><span class="note">My role</span><strong>Product, brand, UI, code</strong></div>
+  </div>
+</header>
+
+<figure>
+  <div class="hero-phone">
+    <div class="ww-phone" role="img" aria-label="The Wing Woman situation screen: So, what's the situation? Tell me where you're at, I'll take it from here. Three options: We keep saying we should do this. I've got an idea, no group yet. I'm planning something specific.">
+      <div class="ww-notch"></div>
+      <p class="ww-tag">Wing Woman</p>
+      <p class="ww-h">So, what's the situation?</p>
+      <p class="ww-sub">Tell me where you're at. I'll take it from here.</p>
+      <div class="ww-opt ww-opt--on"><b>We keep saying we should do this</b><span>The group chat's been talking about it forever.</span></div>
+      <div class="ww-opt"><b>I've got an idea, no group yet</b><span>Just me right now. Let's fix that.</span></div>
+      <div class="ww-opt"><b>I'm planning something specific</b><span>Bachelorette, birthday, reunion. There's an occasion.</span></div>
+    </div>
+  </div>
+  <figcaption>The first real question Wing Woman asks an organizer. Three ways into a trip,
+  three tappable answers, no form. The first path is built and running on device.</figcaption>
+</figure>
+</div>
+
+<main>
+
+  <!-- 01 -->
+  <section class="ps-section" id="how-it-works">
+    <div class="wrap">
+      <div class="ps-kicker"><span class="ps-num">01</span><span class="note">How it works</span></div>
+      <h2>Take the planning out of the group chat.</h2>
+      <p class="ps-lede">The app moves input out of a shared thread and into a private,
+      structured flow for each traveller. Then it does the reconciling work an organizer
+      currently does by hand.</p>
+      <ol class="steps">
+        <li><span class="note">Step one</span><strong>The organizer sets the frame.</strong>
+        <span>Why this trip, who it's for, and how far the planning has already gotten.
+        Then the crew gets invited by text, straight into the trip.</span></li>
+        <li><span class="note">Step two</span><strong>Everyone answers for themselves.</strong>
+        <span>Each traveller gets a short, playful quiz on their own phone: pace, vibe, room
+        sharing, deal-breakers, food, and a budget range nobody else ever sees.</span></li>
+        <li><span class="note">Step three</span><strong>Wing Woman does the math.</strong>
+        <span>The organizer sees the shape of the group, never anyone's raw answers. Where
+        budgets or deal-breakers don't overlap, it flags it for a real conversation.</span></li>
+      </ol>
+      <p class="ps-lede" style="margin-top:clamp(2rem,4vw,2.6rem)">After that comes the trip
+      itself: a few fixed anchors with curated local picks around them, check-ins that ask
+      how people are feeling as well as where they need to be, and a look back when everyone
+      is home. That half of the arc is mapped and waiting its turn.</p>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="ps-section ps-section--foam" id="intentions">
+    <div class="wrap">
+      <div class="ps-kicker"><span class="ps-num">02</span><span class="note">Intentions</span></div>
+      <h2>What I was shaping for.</h2>
+      <p class="ps-lede">The same five principles I use on every board, applied to the friend
+      who always ends up planning.</p>
+      <dl class="intent">
+        <div class="intent-row">
+          <dt><span class="note">Read the water</span>Fix the dynamic, not the spreadsheet.</dt>
+          <dd>Plenty of tools hold an itinerary. The real failure happens earlier, when the plan
+          collapses onto whoever has the most patience and everyone else goes quiet. Budget is
+          the thing groups are worst at discussing honestly in a thread, so the answer was to
+          take it out of the thread entirely.
+          <br><a class="see-how" href="how-i-work.html#read-the-water">See how I work →</a></dd>
+        </div>
+        <div class="intent-row">
+          <dt><span class="note">Shape for the rider</span>Nobody ends up a passenger.</dt>
+          <dd>Every traveller gets their own quiz instead of a form the organizer forwards. And
+          organizers don't all arrive the same way: the group that's been saying "we should do
+          this" for months, the solo spark with no crew yet, and the one planning a bachelorette
+          that has to land. Each gets its own way in.
+          <br><a class="see-how" href="how-i-work.html#shape-for-the-rider">See how I work →</a></dd>
+        </div>
+        <div class="intent-row">
+          <dt><span class="note">Style is substance</span>The fifth friend.</dt>
+          <dd>Wing Woman talks in first person, like a friend in the group chat. Cheeky, warm,
+          good at taking the edge off before getting practical: "your budgets are not exactly
+          holding hands right now 👀". She dials it down when someone is clearly having a hard
+          time, and she never breaks character to talk as "the app."
+          <br><a class="see-how" href="how-i-work.html#style-is-substance">See how I work →</a></dd>
+        </div>
+        <div class="intent-row">
+          <dt><span class="note">Paddle back out</span>Front half first.</dt>
+          <dd>The itinerary is the most visible feature and the hardest to build well, so it
+          waits. The first phase is the loop underneath it: create a trip, invite the crew, each
+          person answers, the organizer sees the group. Privacy and the quiz pipeline are the
+          pieces hardest to retrofit, so they went in first.
+          <br><a class="see-how" href="how-i-work.html#paddle-back-out">See how I work →</a></dd>
+        </div>
+        <div class="intent-row">
+          <dt><span class="note">Surf what's in front of you</span>A real stack, built with a partner.</dt>
+          <dd>Alicia and I shape the product together; I build it, with Claude as my technical
+          partner. React Native through Expo, a Postgres database with privacy rules enforced at
+          the data layer, and the same SMS provider already running in Self Check-In, because a
+          proven integration beats a new evaluation.
+          <br><a class="see-how" href="how-i-work.html#surf-whats-in-front-of-you">See how I work →</a></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="ps-section" id="decisions">
+    <div class="wrap">
+      <div class="ps-kicker"><span class="ps-num">03</span><span class="note">Product decisions</span></div>
+      <h2>The calls that shaped the first version.</h2>
+      <p class="ps-lede">Locked early so every sprint after had something to build against.</p>
+      <div class="table-wrap">
+        <table class="decision-table">
+          <thead>
+            <tr><th scope="col">Decision</th><th scope="col">Why</th><th scope="col">Call</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Mobile only</th><td>Trip planning happens on phones, in the moments between other things. A web version would be a whole surface to maintain for behaviour that doesn't happen on desktop.</td><td><span class="verdict verdict--yes">Chosen</span></td></tr>
+            <tr><th scope="row">A quiz per traveller</th><td>The core fix. Input comes to the app from each person directly instead of routing through the organizer.</td><td><span class="verdict verdict--yes">Chosen</span></td></tr>
+            <tr><th scope="row">Budgets stay private</th><td>Each person gives a range. The app finds the price band where the most ranges overlap and plans to it, with tiered options. Nobody sees anyone else's number, including the organizer.</td><td><span class="verdict verdict--yes">Chosen</span></td></tr>
+            <tr><th scope="row">Postgres over a document store</th><td>The data is relational, and the privacy rule can be enforced by the database itself instead of hand-written code where a leak could slip through.</td><td><span class="verdict verdict--yes">Chosen</span></td></tr>
+            <tr><th scope="row">Anchors, not hour-by-hour</th><td>Some people want to fill every hour and some want to lie by the pool. A few fixed points with curated picks around them leaves room for both.</td><td><span class="verdict verdict--yes">Chosen</span></td></tr>
+            <tr><th scope="row">Flag, never auto-act</th><td>Removing someone or cancelling a trip is always the organizer's call. The app surfaces conflicts for a real conversation and stops there.</td><td><span class="verdict verdict--yes">Chosen</span></td></tr>
+            <tr><th scope="row">Coaching in the background</th><td>Helping a quieter friend say what she needs is real, but it's a supporting capability, not the pitch.</td><td><span class="verdict verdict--yes">Chosen</span></td></tr>
+            <tr><th scope="row">One deliverable a sprint</th><td>Running four boards at once, several ship targets a week wasn't sustainable. The roadmap got longer on purpose.</td><td><span class="verdict verdict--yes">Chosen</span></td></tr>
+            <tr><th scope="row">Itinerary generation</th><td>The hardest technical piece, and it depends on a local-content sourcing call not yet made. Better right than early.</td><td><span class="verdict verdict--no">Later</span></td></tr>
+            <tr><th scope="row">Name clearance</th><td>A domain search turned up an existing travel company using the same name. Checking it properly comes before the logo, the store listing or the landing page.</td><td><span class="verdict verdict--no">Open</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="ps-section ps-section--foam" id="under-the-hood">
+    <div class="wrap">
+      <div class="ps-kicker"><span class="ps-num">04</span><span class="note">Under the hood</span></div>
+      <h2>Privacy enforced where the data lives.</h2>
+      <p class="ps-lede">The organizer only ever gets a derived view of the group. Raw answers
+      and budgets are readable by their owner and nobody else, and that rule lives in the
+      database, not the app.</p>
+      <ul class="pipeline" aria-label="Wing Woman Travel core loop">
+        <li>Spark<small>Organizer intake</small></li>
+        <li class="arrow" aria-hidden="true">→</li>
+        <li>Invite<small>Twilio SMS + email</small></li>
+        <li class="arrow" aria-hidden="true">→</li>
+        <li>Quiz<small>Each traveller's phone</small></li>
+        <li class="arrow" aria-hidden="true">→</li>
+        <li>Memory<small>Supabase, row-level privacy</small></li>
+        <li class="arrow" aria-hidden="true">→</li>
+        <li>Group view<small>Aggregates only</small></li>
+        <li class="arrow" aria-hidden="true">→</li>
+        <li>Itinerary<small>Next phase</small></li>
+      </ul>
+      <div class="status-grid">
+        <div>
+          <h3>Built and running</h3>
+          <ul>
+            <li>The mobile app, running on device through Expo</li>
+            <li>A five-part data model with owner-only privacy on every table</li>
+            <li>Budget overlap math that never exposes a single number</li>
+            <li>Invite backend: send, decline and claim, tested</li>
+            <li>The 11-question traveller quiz</li>
+            <li>The group agreement screen</li>
+            <li>The organizer entry flow, splash to introduction</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Still in the bay</h3>
+          <ul>
+            <li>Organizer intake questions</li>
+            <li>Invite screens, texts and deep links</li>
+            <li>The organizer's view of the group</li>
+            <li>The other two organizer paths</li>
+            <li>Itineraries, budget targeting and trip check-ins</li>
+            <li>Name clearance, then the logo and store listing</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section class="ps-section" id="brand">
+    <div class="wrap">
+      <div class="ps-kicker"><span class="ps-num">05</span><span class="note">Brand &amp; UI</span></div>
+      <h2>Jet-age glamour, without the borrowing.</h2>
+      <p class="ps-lede">The direction is vintage air travel: sixties type, a deep blue and
+      clean white, minimal compositions. The mark is a woman seen from behind, scarf caught in
+      the wind, no face, so anyone can see herself in her. Original enough to stand on its own,
+      which matters more now that the name itself is being checked.</p>
+      <div class="swatches" aria-label="Brand direction palette">
+        <div class="swatch"><i style="background:#14457F"></i><span><b>Jet blue</b>#14457F</span></div>
+        <div class="swatch"><i style="background:#0D2744"></i><span><b>Night flight</b>#0D2744</span></div>
+        <div class="swatch"><i style="background:#F7F4EC"></i><span><b>Cabin white</b>#F7F4EC</span></div>
+        <div class="swatch"><i style="background:#E7B9A0"></i><span><b>Departure blush</b>#E7B9A0</span></div>
+      </div>
+      <h3 style="margin-top:clamp(2.4rem,5vw,3.2rem);font-size:1rem">So, what's the situation?</h3>
+      <div class="picks" aria-label="Organizer entry paths">
+        <span class="live">We keep saying we should do this</span>
+        <span>I've got an idea, no group yet</span>
+        <span>I'm planning something specific</span>
+      </div>
+      <p class="legend">Solid is wired. The other two paths render on screen and wait their turn.</p>
+    </div>
+  </section>
+
+  <!-- 06 -->
+  <section class="ps-section ps-section--foam" id="what-building-taught-me">
+    <div class="wrap">
+      <div class="ps-kicker"><span class="ps-num">06</span><span class="note">Read the water</span></div>
+      <h2>What the build taught me.</h2>
+      <p class="ps-lede">Most of it came from testing the thing I was sure was fine.</p>
+      <ul class="lessons">
+        <li><strong>Prove the negative</strong><span>Writing a privacy test that actually ran
+        against the live database showed any trip member could read another traveller's quiz
+        answers. It looked right on paper. It's owner-only now, and every privacy test since
+        tries to break in.</span></li>
+        <li><strong>The absence is the lock</strong><span>Budgets have no rule letting anyone
+        but the owner read them. The only way in is a function that returns a price band,
+        never a number.</span></li>
+        <li><strong>Pace is a product decision</strong><span>Four boards and several ship
+        targets a week was too much. One deliverable a sprint made the roadmap longer and
+        the work better.</span></li>
+        <li><strong>Check the name before the logo</strong><span>Shopping for a domain surfaced
+        an existing company with the same name. Better to find that before paying for a mark
+        than after.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 07 -->
+  <section class="ps-section" id="whats-next">
+    <div class="wrap">
+      <div class="ps-kicker"><span class="ps-num">07</span><span class="note">Conditions ahead</span></div>
+      <h2>Next swell: the crew says yes.</h2>
+      <p class="ps-lede">The next stretch is the invite: the organizer sends it, a friend taps
+      yes, installs, and lands straight in the trip. Then the moment the whole board is built
+      for, when the organizer sees the shape of the group for the first time. The real test
+      is a trip, not a demo: Alicia, me and a friend group, every one of us answering on our
+      own phone.</p>
+    </div>
+  </section>
+
+</main>
+
+<hr class="rule" style="width:var(--content);margin-inline:auto">
+
+<footer class="ps-foot wrap">
+  <p>Want the longer story, or to be on the first test trip? <a class="inline" href="index.html#contact">Get in touch</a>.</p>
+  <a class="back" href="index.html#rack">&larr; Back to the rack</a>
+</footer>
+
+</body>
+</html>
