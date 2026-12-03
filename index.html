@@ -318,6 +318,14 @@ p{max-width:34em}
   text-transform:uppercase;font-size:clamp(.7rem,1.6vw,.95rem);letter-spacing:.04em;
 }
 .slot .slot-status{font-size:.62rem}
+.slot .slot-link{
+  color:var(--ink);text-decoration:underline;text-decoration-color:var(--glass);
+  text-decoration-thickness:2px;text-underline-offset:.3em;
+  transition:color .25s ease;
+}
+.slot .slot-link:hover,.slot .slot-link:focus-visible{color:var(--glass)}
+.board--link{display:block;transition:translate .35s cubic-bezier(.2,.7,.2,1)}
+.slot:hover .board--link{translate:0 -6px}
 @media (max-width:560px){.slot .slot-name{min-height:2.2em}}
 
 /* ====================== ABOUT ====================== */
@@ -442,7 +450,7 @@ p{max-width:34em}
 <header class="hero">
   <div class="hero-notes">
     <span class="note rv">Surf report: Oyen, AB · 51.35° N<br>Flat. Nearest break ~1,100 km west.</span>
-    <span class="note rv">Conditions: building, 03 of 05<br>Updated June 2026</span>
+    <span class="note rv">Conditions: building, 04 of 05<br>Updated December 2026</span>
   </div>
 
   <div class="waterline-block">
@@ -599,13 +607,13 @@ p{max-width:34em}
 
 <!-- ====================== THE RACK ====================== -->
 <div class="wave wave--ink-to-foam" aria-hidden="true"><svg viewBox="0 0 2880 80" preserveAspectRatio="none" focusable="false"><path d="M0,46 C120,16 240,16 360,46 C480,76 600,76 720,46 S960,16 1080,46 S1320,76 1440,46 S1680,16 1800,46 S2040,76 2160,46 S2400,16 2520,46 S2760,76 2880,46 L2880,80 L0,80 Z"/></svg></div>
-<section class="section rack-section">
+<section class="section rack-section" id="rack">
   <div class="wrap">
     <div class="grid rack-head">
       <span class="note rv">The shaping bay: five boards</span>
-      <h2 class="rv">Five original products. Three shaped. Two blanks on the rack.</h2>
+      <h2 class="rv">Five original products. Four shaped. One blank on the rack.</h2>
     </div>
-    <div class="rack" role="list" aria-label="Product build progress, shown as a surfboard rack: three of five shaped, two blanks">
+    <div class="rack" role="list" aria-label="Product build progress, shown as a surfboard rack: four of five shaped, one blank">
       <div class="slot rv" role="listitem">
         <div class="board board--shipped" aria-hidden="true"></div>
         <span class="slot-name">Self Check-In</span>
@@ -622,9 +630,9 @@ p{max-width:34em}
         <span class="note slot-status">03: In the bay</span>
       </div>
       <div class="slot rv" role="listitem">
-        <div class="board board--empty" aria-hidden="true"></div>
-        <span class="slot-name">TBD</span>
-        <span class="note slot-status">04: Blank</span>
+        <a class="board board--shipped board--link" href="prairie-garden-salts.html" tabindex="-1" aria-hidden="true"></a>
+        <a class="slot-name slot-link" href="prairie-garden-salts.html">Prairie Garden Salts</a>
+        <span class="note slot-status">04: In the water</span>
       </div>
       <div class="slot rv" role="listitem">
         <div class="board board--empty" aria-hidden="true"></div>

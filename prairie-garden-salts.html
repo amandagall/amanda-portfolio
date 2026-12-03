@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prairie Garden Salts: Amanda Gall</title>
+<meta name="description" content="Board 04: 201 Second Ave Prairie Garden Salts. Small-batch herb finishing salts grown, gathered and blended in Oyen, Alberta. Product shots and the intentions behind them.">
+<meta property="og:title" content="Prairie Garden Salts: Amanda Gall">
+<meta property="og:description" content="Small-batch herb finishing salts grown, gathered and blended in Oyen, Alberta.">
+<meta property="og:image" content="https://www.amandagall.ca/images/salts/sleeve-stack.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@10..48,75..100,200..800&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sand:#F0EBE3;
+  --ink:#1F3340;
+  --glass:#6B9E9B;
+  --foam:#D6E8E4;
+  --drift:#B5A99A;
+  --kelp:#4A5A45;
+
+  --f-display:'Bricolage Grotesque', sans-serif;
+  --f-body:'Newsreader', Georgia, serif;
+  --t-h1:clamp(2.6rem, 7vw, 5.6rem);
+  --t-h2:clamp(2.1rem, 5.2vw, 3.4rem);
+  --t-h3:clamp(1.5rem, 3vw, 2.1rem);
+  --t-body:clamp(1.05rem, 0.95rem + 0.35vw, 1.2rem);
+  --t-note:0.72rem;
+
+  --space-section:clamp(4.5rem, 10vw, 8rem);
+  --gutter:clamp(1.25rem, 4vw, 3rem);
+  --content:min(1180px, 100% - 2*var(--gutter));
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{
+  background:var(--sand);color:var(--ink);
+  font-family:var(--f-body);font-size:var(--t-body);font-weight:400;line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--foam);color:var(--ink)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--glass);outline-offset:4px;border-radius:2px}
+h1,h2,h3{
+  font-family:var(--f-display);font-variation-settings:'wdth' 86;font-weight:760;
+  line-height:0.98;letter-spacing:-0.015em;text-transform:uppercase;
+}
+p{max-width:34em;text-wrap:pretty}
+.note{
+  font-family:var(--f-display);font-variation-settings:'wdth' 94;font-weight:520;
+  font-size:var(--t-note);letter-spacing:0.16em;text-transform:uppercase;color:var(--drift);
+  line-height:1.7;
+}
+
+/* nav */
+.nav{
+  position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
+  padding:1rem var(--gutter);background:color-mix(in srgb, var(--sand) 90%, transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 1px 0 color-mix(in srgb, var(--drift) 45%, transparent);
+}
+.brand{
+  font-family:var(--f-display);font-weight:740;font-variation-settings:'wdth' 86;
+  text-transform:uppercase;letter-spacing:0.02em;font-size:1rem;
+}
+.back{
+  font-family:var(--f-display);font-weight:540;font-size:0.82rem;
+  letter-spacing:0.1em;text-transform:uppercase;color:var(--glass);
+}
+.back:hover{text-decoration:underline}
+
+/* layout */
+.wrap{width:var(--content);margin-inline:auto}
+.rule{border:0;border-top:1px solid var(--drift);opacity:.55}
+
+/* page header */
+.page-head{padding:clamp(3.5rem,9vw,7rem) 0 clamp(2rem,5vw,3rem)}
+.page-head .kicker{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
+.mini-board{
+  width:14px;height:42px;background:var(--glass);position:relative;
+  border-radius:50% 50% 3px 3px / 22% 22% 2% 2%;
+}
+.mini-board::after{
+  content:'';position:absolute;left:50%;top:6%;bottom:4%;width:1px;transform:translateX(-50%);
+  background:color-mix(in srgb, var(--ink) 28%, var(--glass));
+}
+.page-head h1{font-size:clamp(2.6rem,6vw,4.8rem);max-width:11em;margin-top:1rem;line-height:.94}
+.page-head .brandline{
+  margin-top:1rem;font-family:var(--f-display);font-weight:560;font-size:.85rem;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--kelp);
+}
+.page-head .lede{
+  margin-top:1.4rem;font-size:clamp(1.1rem,1rem+0.5vw,1.4rem);line-height:1.55;max-width:34em;
+  color:color-mix(in srgb, var(--ink) 88%, var(--drift));
+}
+.facts{
+  display:flex;flex-wrap:wrap;gap:.6rem 2.4rem;margin-top:clamp(1.8rem,4vw,2.6rem);
+}
+.facts div{display:flex;flex-direction:column;gap:.15rem}
+.facts strong{
+  font-family:var(--f-display);font-weight:680;font-variation-settings:'wdth' 86;
+  text-transform:uppercase;font-size:1rem;letter-spacing:.02em;
+}
+
+/* opening: copy beside the hero shot */
+.opening{
+  width:var(--content);margin-inline:auto;display:grid;grid-template-columns:1fr;
+  gap:clamp(2rem,5vw,4rem);align-items:center;
+  padding:clamp(3rem,8vw,6rem) 0 clamp(2.5rem,6vw,4.5rem);
+}
+@media (min-width:960px){.opening{grid-template-columns:1.05fr 1fr}}
+.opening .page-head{padding:0}
+.hero-shot img{
+  width:100%;border-radius:4px;
+  box-shadow:0 24px 50px -30px color-mix(in srgb, var(--ink) 55%, transparent);
+}
+figcaption{
+  margin-top:.7rem;font-size:.85rem;font-style:italic;max-width:none;
+  color:color-mix(in srgb, var(--ink) 72%, var(--drift));
+}
+
+/* sections */
+.ps-section{padding:clamp(3rem,7vw,5.5rem) 0;scroll-margin-top:5.5rem}
+.ps-section--foam{background:var(--foam)}
+.ps-kicker{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.ps-num{font-family:var(--f-display);font-weight:680;color:var(--glass);font-size:.85rem;letter-spacing:.08em}
+.ps-section h2{font-size:var(--t-h3);margin-top:.6rem;max-width:18em}
+.ps-lede{
+  margin-top:1rem;font-style:italic;font-size:clamp(1.05rem,1rem+0.3vw,1.25rem);max-width:36em;
+  color:color-mix(in srgb, var(--ink) 88%, var(--drift));
+}
+
+/* photo grids */
+.shots{display:grid;grid-template-columns:1fr;gap:clamp(1.2rem,3vw,2rem);margin-top:clamp(2rem,4vw,2.8rem)}
+@media (min-width:760px){
+  .shots--two{grid-template-columns:1fr 1fr;align-items:start}
+  .shots--wide-left{grid-template-columns:1.45fr 1fr;align-items:start}
+}
+.shots img{
+  width:100%;border-radius:4px;
+  border:1px solid color-mix(in srgb, var(--drift) 45%, transparent);
+  box-shadow:0 14px 30px -20px color-mix(in srgb, var(--ink) 45%, transparent);
+}
+.shots a{display:block;cursor:zoom-in}
+
+/* intentions list */
+.intent{margin-top:clamp(2.2rem,5vw,3.4rem)}
+.intent-row{
+  display:grid;grid-template-columns:1fr;gap:.5rem;
+  padding-block:clamp(1.3rem,3vw,2rem);
+  border-top:1px solid color-mix(in srgb, var(--drift) 60%, transparent);
+}
+.intent-row:last-child{border-bottom:1px solid color-mix(in srgb, var(--drift) 60%, transparent)}
+@media (min-width:880px){
+  .intent-row{grid-template-columns:repeat(12,1fr);gap:2rem}
+  .intent-row dt{grid-column:1/5}
+  .intent-row dd{grid-column:5/12}
+}
+.intent-row dt{
+  font-family:var(--f-display);font-weight:680;font-variation-settings:'wdth' 86;
+  text-transform:uppercase;font-size:clamp(1.05rem,2vw,1.4rem);letter-spacing:-0.01em;line-height:1.1;
+}
+.intent-row dt .note{display:block;margin-bottom:.35rem}
+.intent-row dd{font-size:clamp(1.02rem,.95rem+.3vw,1.15rem)}
+
+/* decision table */
+.table-wrap{margin-top:clamp(1.8rem,3.5vw,2.4rem);overflow-x:auto;border:1px solid color-mix(in srgb, var(--drift) 60%, transparent);border-radius:4px}
+.decision-table{width:100%;border-collapse:collapse;min-width:640px;background:color-mix(in srgb, var(--sand) 40%, white)}
+.decision-table th,.decision-table td{
+  text-align:left;padding:.7rem .9rem;font-size:.9rem;line-height:1.45;
+  border-bottom:1px solid color-mix(in srgb, var(--drift) 40%, transparent);vertical-align:top;
+}
+.decision-table thead th{
+  font-family:var(--f-display);font-weight:640;font-size:.72rem;letter-spacing:.06em;
+  text-transform:uppercase;background:color-mix(in srgb, var(--foam) 70%, var(--sand));
+  border-bottom:1.5px solid var(--glass);
+}
+.decision-table tbody th[scope="row"]{
+  font-family:var(--f-display);font-weight:600;font-size:.82rem;white-space:nowrap;
+}
+.decision-table tbody tr:last-child th,.decision-table tbody tr:last-child td{border-bottom:none}
+.verdict{font-family:var(--f-display);font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.verdict--yes{color:var(--glass)}
+.verdict--no{color:var(--drift)}
+
+/* collections */
+.collections{
+  list-style:none;display:grid;grid-template-columns:1fr;gap:0;
+  margin-top:clamp(1.6rem,3vw,2.2rem);
+}
+@media (min-width:720px){.collections{grid-template-columns:1fr 1fr;column-gap:2.5rem}}
+.collections li{
+  padding:.85rem 0;border-top:1px solid color-mix(in srgb, var(--drift) 55%, transparent);
+  display:flex;flex-direction:column;gap:.15rem;
+}
+.collections strong{
+  font-family:var(--f-display);font-weight:680;font-variation-settings:'wdth' 86;
+  text-transform:uppercase;font-size:.98rem;letter-spacing:.02em;
+}
+.collections span{font-size:.95rem;color:color-mix(in srgb, var(--ink) 78%, var(--drift))}
+
+footer.ps-foot{padding:clamp(3rem,7vw,4.5rem) 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.2rem;align-items:baseline}
+footer.ps-foot p{font-style:italic;color:color-mix(in srgb, var(--ink) 75%, var(--drift))}
+footer.ps-foot a.inline{color:var(--glass);text-decoration:underline}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Primary">
+  <a class="brand" href="index.html">Amanda Gall</a>
+  <a class="back" href="index.html#rack">&larr; Back to the rack</a>
+</nav>
+
+<div class="opening">
+<header class="page-head">
+  <div class="kicker">
+    <span class="mini-board" aria-hidden="true"></span>
+    <span class="note">Board 04 · In the water</span>
+  </div>
+  <h1>Prairie Garden Salts.</h1>
+  <p class="brandline">201 Second Ave · Grown, gathered &amp; blended in Oyen, Alberta</p>
+  <p class="lede">Small-batch finishing salts made with herbs from my backyard garden,
+  hand-dried and blended with Maldon sea salt. The one board on the rack you can
+  actually hold, and the one where every decision showed up on a cutting mat
+  before it showed up on a screen.</p>
+  <div class="facts">
+    <div><span class="note">Single salts</span><strong>8 blends</strong></div>
+    <div><span class="note">Gift collections</span><strong>7 sets · 3 × 20g</strong></div>
+    <div><span class="note">First run</span><strong>19 gift sets</strong></div>
+    <div><span class="note">Made by</span><strong>Hand, in Oyen</strong></div>
+  </div>
+</header>
+
+<figure class="hero-shot">
+  <img src="images/salts/sleeve-stack.jpg" width="1776" height="1800"
+       alt="A cream gift sleeve with three windows showing Sage, Dill and Thyme jars, stacked on a sleeve printed 'Grown, gathered & blended in Oyen, Alberta', with three open jars and a scatter of herb salt in front">
+  <figcaption>The gift set: three jars, one sleeve, no illustrations. The type does the work.</figcaption>
+</figure>
+</div>
+
+<main>
+
+  <!-- 01 -->
+  <section class="ps-section" id="the-product">
+    <div class="wrap">
+      <div class="ps-kicker"><span class="ps-num">01</span><span class="note">The product</span></div>
+      <h2>A garden, a salt cellar and a label.</h2>
+      <p class="ps-lede">Eight single salts: Dill, Sage, Thyme, Rosemary, Garden Blend,
+      Mediterranean, Harvest and Provençal. Each one starts as a plant in the backyard
+      at 201 Second Ave and ends as a 20g jar with a gold lid.</p>
+      <div class="shots shots--wide-left">
+        <figure>
+          <a href="images/salts/thyme-jar.jpg" target="_blank" rel="noopener"><img src="images/salts/thyme-jar.jpg" width="1800" height="1780" loading="lazy"
+               alt="An open jar of thyme finishing salt labelled 201 Second Ave Prairie Garden Salts, Oyen Alberta, with its gold lid beside it and flaky salt and thyme leaves scattered in front"></a>
+          <figcaption>Thyme. Maldon flakes and whole leaves, so it reads as a garden at the table.</figcaption>
+        </figure>
+        <figure>
+          <a href="images/salts/sleeve-back.jpg" target="_blank" rel="noopener"><img src="images/salts/sleeve-back.jpg" width="1800" height="1350" loading="lazy"
+               alt="The back of a gift sleeve reading: small-batch finishing salts made with herbs grown in my backyard garden, harvested, dried and blended by hand with premium Maldon sea salt, with an ingredient list and 3 x 20g"></a>
+          <figcaption>The back of the sleeve: what it is, what's in it, how much. Nothing else.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="ps-section ps-section--foam" id="intentions">
+    <div class="wrap">
+      <div class="ps-kicker"><span class="ps-num">02</span><span class="note">Intentions</span></div>
+      <h2>Why a salt company sits on a product rack.</h2>
+      <p class="ps-lede">Same method as the software boards: read the conditions, shape
+      for the person on the other end, then commit. Different materials.</p>
+      <dl class="intent">
+        <div class="intent-row">
+          <dt><span class="note">Surf what's in front of you</span>Make the place the product.</dt>
+          <dd>Oyen has no surf and plenty of sky. It also has a backyard garden that
+          produces more herbs than one kitchen can use. The brand is the street address
+          on purpose: the provenance isn't a story layered on top, it's the whole value.</dd>
+        </div>
+        <div class="intent-row">
+          <dt><span class="note">Shape for the rider</span>Sell the table, not the ingredient.</dt>
+          <dd>Nobody shops for "dill." They shop for Sunday dinner, a fish supper or a
+          gift for someone who cooks. So the sets are named for the meal they belong at,
+          and every sleeve tells you what to put it on.</dd>
+        </div>
+        <div class="intent-row">
+          <dt><span class="note">Style is substance</span>Let the type carry it.</dt>
+          <dd>Old Standard TT and Montserrat on natural cream paper. I mocked up herb
+          and wheat illustrations and took them back out. The jars are the picture;
+          the packaging's job is to frame them and get out of the way.</dd>
+        </div>
+        <div class="intent-row">
+          <dt><span class="note">Paddle back out</span>Build the tool when no one will.</dt>
+          <dd>No local printer could make the sleeve I needed at the quantity I needed.
+          So I bought a Cricut and a printer and made it myself. Industrial design
+          training, finally getting paid back in cardstock.</dd>
+        </div>
+        <div class="intent-row">
+          <dt><span class="note">Read the water</span>Test the whole loop, end to end.</dt>
+          <dd>Growing, drying, blending, filling, labelling, packaging, photographing,
+          costing. A physical product won't let you skip a step or patch it later, which
+          makes it a very honest teacher.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="ps-section" id="packaging">
+    <div class="wrap">
+      <div class="ps-kicker"><span class="ps-num">03</span><span class="note">Packaging decisions</span></div>
+      <h2>Three jars, four boxes, one sleeve.</h2>
+      <p class="ps-lede">The gift box went through more iterations than anything else.
+      Here's the trail, including the ideas that didn't make it.</p>
+      <div class="table-wrap">
+        <table class="decision-table">
+          <thead>
+            <tr><th scope="col">Option</th><th scope="col">What happened</th><th scope="col">Call</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Wooden 3-jar box + stickers</th><td>Stickers won't hold on raw pine. A beautiful box I couldn't brand.</td><td><span class="verdict verdict--no">Dropped</span></td></tr>
+            <tr><th scope="row">Wooden box + cardstock sleeve</th><td>Solved the branding, but the box was doing work the sleeve could do alone.</td><td><span class="verdict verdict--no">Dropped</span></td></tr>
+            <tr><th scope="row">Clear 3-section box + windowed sleeve</th><td>The jars stay visible, the sleeve carries the name and pairing notes, clear round stickers seal the lid.</td><td><span class="verdict verdict--yes">Chosen</span></td></tr>
+            <tr><th scope="row">Crinkle paper fill</th><td>Pretty, but it hides the jars. Glue dots let them float in the window instead.</td><td><span class="verdict verdict--no">Optional</span></td></tr>
+            <tr><th scope="row">Herb and wheat illustrations</th><td>Competed with the product. Text-only won.</td><td><span class="verdict verdict--no">Dropped</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="shots shots--two">
+        <figure>
+          <a href="images/salts/clear-box.jpg" target="_blank" rel="noopener"><img src="images/salts/clear-box.jpg" width="1800" height="1350" loading="lazy"
+               alt="A clear three-section box holding Sage, Dill and Thyme jars in cream crinkle paper, with three open jars in front"></a>
+          <figcaption>The clear box, tested with crinkle paper.</figcaption>
+        </figure>
+        <figure>
+          <a href="images/salts/gift-box-trio.jpg" target="_blank" rel="noopener"><img src="images/salts/gift-box-trio.jpg" width="1800" height="1268" loading="lazy"
+               alt="The finished cream sleeve with three windows over the clear box, showing Sage, Dill and Thyme jars"></a>
+          <figcaption>And with the sleeve on: jars float in the windows.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="ps-section ps-section--foam" id="collections">
+    <div class="wrap">
+      <div class="ps-kicker"><span class="ps-num">04</span><span class="note">The collections</span></div>
+      <h2>Seven tables to set.</h2>
+      <div class="shots shots--wide-left">
+        <figure>
+          <a href="images/salts/collections.jpg" target="_blank" rel="noopener"><img src="images/salts/collections.jpg" width="1477" height="1800" loading="lazy"
+               alt="Six gift sleeves stacked in a tower, each with a coloured name band: The Sunday Table, By the Water, The Everyday Table, The Herb Kitchen, The Prairie Table and The Country Kitchen, with single jars around the base"></a>
+          <figcaption>Each collection gets its own colour band and a one-line pairing note.</figcaption>
+        </figure>
+        <div>
+          <ul class="collections" style="grid-template-columns:1fr">
+            <li><strong>The Sunday Table</strong><span>Sage · Garden Blend · Rosemary</span></li>
+            <li><strong>By the Water</strong><span>Dill · Mediterranean · Thyme</span></li>
+            <li><strong>The Everyday Table</strong><span>Sage · Dill · Thyme</span></li>
+            <li><strong>The Herb Kitchen</strong><span>Mediterranean · Sage · Provençal</span></li>
+            <li><strong>The Prairie Table</strong><span>Dill · Sage · Harvest</span></li>
+            <li><strong>The Country Kitchen</strong><span>Dill · Sage · Provençal</span></li>
+            <li><strong>The Garden Table</strong><span>Garden Blend · Harvest · Provençal</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section class="ps-section" id="whats-next">
+    <div class="wrap">
+      <div class="ps-kicker"><span class="ps-num">05</span><span class="note">Conditions ahead</span></div>
+      <h2>First run: gifts. Next run: maybe shelves.</h2>
+      <p class="ps-lede">The 2026 batch isn't for sale. All nineteen sets are going out
+      as Christmas gifts this year, which makes them the best user test I could ask for.
+      Now I'm costing out a box and working out what a wholesale price would need to
+      be, to decide whether the 2027 harvest goes to market.</p>
+    </div>
+  </section>
+
+</main>
+
+<hr class="rule" style="width:var(--content);margin-inline:auto">
+
+<footer class="ps-foot wrap">
+  <p>Curious about the salts, or the process? <a class="inline" href="index.html#contact">Get in touch</a>.</p>
+  <a class="back" href="index.html#rack">&larr; Back to the rack</a>
+</footer>
+
+</body>
+</html>
