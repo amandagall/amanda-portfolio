@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Threshold: Amanda Gall</title>
+<meta name="description" content="Board 02: Threshold. A companion through the life transitions culture forgot to design ceremonies for. Three letters, an AI witness, and a return one year later.">
+<meta property="og:title" content="Threshold: Amanda Gall">
+<meta property="og:description" content="Three letters. Two witnesses. One year between sending and return.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@10..48,75..100,200..800&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --sand:#F0EBE3;
+  --ink:#1F3340;
+  --glass:#6B9E9B;
+  --foam:#D6E8E4;
+  --drift:#B5A99A;
+  --kelp:#4A5A45;
+
+  --f-display:'Bricolage Grotesque', sans-serif;
+  --f-body:'Newsreader', Georgia, serif;
+  --t-h1:clamp(2.6rem, 7vw, 5.6rem);
+  --t-h2:clamp(2.1rem, 5.2vw, 3.4rem);
+  --t-h3:clamp(1.5rem, 3vw, 2.1rem);
+  --t-body:clamp(1.05rem, 0.95rem + 0.35vw, 1.2rem);
+  --t-note:0.72rem;
+
+  --space-section:clamp(4.5rem, 10vw, 8rem);
+  --gutter:clamp(1.25rem, 4vw, 3rem);
+  --content:min(1180px, 100% - 2*var(--gutter));
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{
+  background:var(--sand);color:var(--ink);
+  font-family:var(--f-body);font-size:var(--t-body);font-weight:400;line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--foam);color:var(--ink)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--glass);outline-offset:4px;border-radius:2px}
+h1,h2,h3{
+  font-family:var(--f-display);font-variation-settings:'wdth' 86;font-weight:760;
+  line-height:0.98;letter-spacing:-0.015em;text-transform:uppercase;
+}
+p{max-width:34em;text-wrap:pretty}
+.note{
+  font-family:var(--f-display);font-variation-settings:'wdth' 94;font-weight:520;
+  font-size:var(--t-note);letter-spacing:0.16em;text-transform:uppercase;color:var(--drift);
+  line-height:1.7;
+}
+
+/* nav */
+.nav{
+  position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
+  padding:1rem var(--gutter);background:color-mix(in srgb, var(--sand) 90%, transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 1px 0 color-mix(in srgb, var(--drift) 45%, transparent);
+}
+.brand{
+  font-family:var(--f-display);font-weight:740;font-variation-settings:'wdth' 86;
+  text-transform:uppercase;letter-spacing:0.02em;font-size:1rem;
+}
+.back{
+  font-family:var(--f-display);font-weight:540;font-size:0.82rem;
+  letter-spacing:0.1em;text-transform:uppercase;color:var(--glass);
+}
+.back:hover{text-decoration:underline}
+
+/* layout */
+.wrap{width:var(--content);margin-inline:auto}
+.rule{border:0;border-top:1px solid var(--drift);opacity:.55}
+
+/* page header */
+.page-head{padding:clamp(3.5rem,9vw,7rem) 0 clamp(2rem,5vw,3rem)}
+.page-head .kicker{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
+.mini-board{
+  width:14px;height:42px;background:var(--glass);position:relative;
+  border-radius:50% 50% 3px 3px / 22% 22% 2% 2%;
+}
+.mini-board::after{
+  content:'';position:absolute;left:50%;top:6%;bottom:4%;width:1px;transform:translateX(-50%);
+  background:color-mix(in srgb, var(--ink) 28%, var(--glass));
+}
+.page-head h1{font-size:clamp(2.6rem,6vw,4.8rem);max-width:11em;margin-top:1rem;line-height:.94}
+.page-head .brandline{
+  margin-top:1rem;font-family:var(--f-display);font-weight:560;font-size:.85rem;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--kelp);
+}
+.page-head .lede{
+  margin-top:1.4rem;font-size:clamp(1.1rem,1rem+0.5vw,1.4rem);line-height:1.55;max-width:34em;
+  color:color-mix(in srgb, var(--ink) 88%, var(--drift));
+}
+.facts{
+  display:flex;flex-wrap:wrap;gap:.6rem 2.4rem;margin-top:clamp(1.8rem,4vw,2.6rem);
+}
+.facts div{display:flex;flex-direction:column;gap:.15rem}
+.facts strong{
+  font-family:var(--f-display);font-weight:680;font-variation-settings:'wdth' 86;
+  text-transform:uppercase;font-size:1rem;letter-spacing:.02em;
+}
+
+/* opening: copy beside the hero shot */
+.opening{
+  width:var(--content);margin-inline:auto;display:grid;grid-template-columns:1fr;
+  gap:clamp(2rem,5vw,4rem);align-items:center;
+  padding:clamp(3rem,8vw,6rem) 0 clamp(2.5rem,6vw,4.5rem);
+}
+@media (min-width:960px){.opening{grid-template-columns:1.05fr 1fr}}
+.opening .page-head{padding:0}
+.hero-shot img{
+  width:100%;border-radius:4px;
+  box-shadow:0 24px 50px -30px color-mix(in srgb, var(--ink) 55%, transparent);
+}
+figcaption{
+  margin-top:.7rem;font-size:.85rem;font-style:italic;max-width:none;
+  color:color-mix(in srgb, var(--ink) 72%, var(--drift));
+}
+
+/* sections */
+.ps-section{padding:clamp(3rem,7vw,5.5rem) 0;scroll-margin-top:5.5rem}
+.ps-section--foam{background:var(--foam)}
+.ps-kicker{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.ps-num{font-family:var(--f-display);font-weight:680;color:var(--glass);font-size:.85rem;letter-spacing:.08em}
+.ps-section h2{font-size:var(--t-h3);margin-top:.6rem;max-width:18em}
+.ps-lede{
+  margin-top:1rem;font-style:italic;font-size:clamp(1.05rem,1rem+0.3vw,1.25rem);max-width:36em;
+  color:color-mix(in srgb, var(--ink) 88%, var(--drift));
+}
+
+/* photo grids */
+.shots{display:grid;grid-template-columns:1fr;gap:clamp(1.2rem,3vw,2rem);margin-top:clamp(2rem,4vw,2.8rem)}
+@media (min-width:760px){
+  .shots--two{grid-template-columns:1fr 1fr;align-items:start}
+  .shots--wide-left{grid-template-columns:1.45fr 1fr;align-items:start}
+}
+.shots img{
+  width:100%;border-radius:4px;
+  border:1px solid color-mix(in srgb, var(--drift) 45%, transparent);
+  box-shadow:0 14px 30px -20px color-mix(in srgb, var(--ink) 45%, transparent);
+}
+.shots a{display:block;cursor:zoom-in}
+
+/* intentions list */
+.intent{margin-top:clamp(2.2rem,5vw,3.4rem)}
+.intent-row{
+  display:grid;grid-template-columns:1fr;gap:.5rem;
+  padding-block:clamp(1.3rem,3vw,2rem);
+  border-top:1px solid color-mix(in srgb, var(--drift) 60%, transparent);
+}
+.intent-row:last-child{border-bottom:1px solid color-mix(in srgb, var(--drift) 60%, transparent)}
+@media (min-width:880px){
+  .intent-row{grid-template-columns:repeat(12,1fr);gap:2rem}
+  .intent-row dt{grid-column:1/5}
+  .intent-row dd{grid-column:5/12}
+}
+.intent-row dt{
+  font-family:var(--f-display);font-weight:680;font-variation-settings:'wdth' 86;
+  text-transform:uppercase;font-size:clamp(1.05rem,2vw,1.4rem);letter-spacing:-0.01em;line-height:1.1;
+}
+.intent-row dt .note{display:block;margin-bottom:.35rem}
+.intent-row dd{font-size:clamp(1.02rem,.95rem+.3vw,1.15rem)}
+
+/* decision table */
+.table-wrap{margin-top:clamp(1.8rem,3.5vw,2.4rem);overflow-x:auto;border:1px solid color-mix(in srgb, var(--drift) 60%, transparent);border-radius:4px}
+.decision-table{width:100%;border-collapse:collapse;min-width:640px;background:color-mix(in srgb, var(--sand) 40%, white)}
+.decision-table th,.decision-table td{
+  text-align:left;padding:.7rem .9rem;font-size:.9rem;line-height:1.45;
+  border-bottom:1px solid color-mix(in srgb, var(--drift) 40%, transparent);vertical-align:top;
+}
+.decision-table thead th{
+  font-family:var(--f-display);font-weight:640;font-size:.72rem;letter-spacing:.06em;
+  text-transform:uppercase;background:color-mix(in srgb, var(--foam) 70%, var(--sand));
+  border-bottom:1.5px solid var(--glass);
+}
+.decision-table tbody th[scope="row"]{
+  font-family:var(--f-display);font-weight:600;font-size:.82rem;white-space:nowrap;
+}
+.decision-table tbody tr:last-child th,.decision-table tbody tr:last-child td{border-bottom:none}
+.verdict{font-family:var(--f-display);font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.verdict--yes{color:var(--glass)}
+.verdict--no{color:var(--drift)}
+
+/* collections */
+.collections{
+  list-style:none;display:grid;grid-template-columns:1fr;gap:0;
+  margin-top:clamp(1.6rem,3vw,2.2rem);
+}
+@media (min-width:720px){.collections{grid-template-columns:1fr 1fr;column-gap:2.5rem}}
+.collections li{
+  padding:.85rem 0;border-top:1px solid color-mix(in srgb, var(--drift) 55%, transparent);
+  display:flex;flex-direction:column;gap:.15rem;
+}
+.collections strong{
+  font-family:var(--f-display);font-weight:680;font-variation-settings:'wdth' 86;
+  text-transform:uppercase;font-size:.98rem;letter-spacing:.02em;
+}
+.collections span{font-size:.95rem;color:color-mix(in srgb, var(--ink) 78%, var(--drift))}
+
+footer.ps-foot{padding:clamp(3rem,7vw,4.5rem) 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.2rem;align-items:baseline}
+footer.ps-foot p{font-style:italic;color:color-mix(in srgb, var(--ink) 75%, var(--drift))}
+footer.ps-foot a.inline{color:var(--glass);text-decoration:underline}
+
+/* ---- Self Check-In shared blocks ---- */
+.sms{
+  background:#FDFDFB;border-radius:18px;width:100%;
+  padding:clamp(1.1rem,2.5vw,1.6rem);max-width:420px;
+  display:flex;flex-direction:column;gap:.65rem;
+  box-shadow:0 24px 60px -30px rgba(0,0,0,.55);
+}
+.sms .stamp{text-align:center;margin-block:.2rem;color:#9A9A98}
+.bubble{
+  font-family:var(--f-body);font-size:.95rem;line-height:1.45;max-width:88%;
+  padding:.65rem .95rem;border-radius:18px;
+}
+.bubble.in{background:#ECECEE;color:#1F2933;align-self:flex-start;border-bottom-left-radius:5px}
+.bubble.out{background:#0A84FF;color:#fff;align-self:flex-end;border-bottom-right-radius:5px;letter-spacing:.04em}
+
+/* how it works steps */
+.steps{list-style:none;display:grid;grid-template-columns:1fr;gap:0;margin-top:clamp(2rem,4vw,2.8rem);counter-reset:step}
+@media (min-width:880px){.steps{grid-template-columns:repeat(3,1fr);column-gap:2.5rem}}
+.steps li{padding:1.2rem 0;border-top:1.5px solid var(--glass);display:flex;flex-direction:column;gap:.5rem}
+.steps strong{
+  font-family:var(--f-display);font-weight:680;font-variation-settings:'wdth' 86;
+  text-transform:uppercase;font-size:1.05rem;letter-spacing:.01em;line-height:1.15;
+}
+.steps span{font-size:1rem;color:color-mix(in srgb, var(--ink) 82%, var(--drift))}
+
+/* pipeline */
+.pipeline{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;margin-top:clamp(1.8rem,3.5vw,2.4rem);align-items:center}
+.pipeline li{
+  font-family:var(--f-display);font-weight:600;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;
+  background:var(--sand);border:1px solid color-mix(in srgb, var(--drift) 60%, transparent);
+  border-radius:2px;padding:.55rem .8rem;display:flex;flex-direction:column;gap:.1rem;
+}
+.pipeline li small{font-family:var(--f-body);font-weight:400;font-size:.8rem;letter-spacing:0;text-transform:none;color:color-mix(in srgb, var(--ink) 72%, var(--drift))}
+.pipeline .arrow{background:none;border:0;padding:0;color:var(--glass);font-size:1rem}
+
+/* phone screenshots */
+.shots--four{grid-template-columns:1fr 1fr}
+@media (min-width:900px){.shots--four{grid-template-columns:repeat(4,1fr)}}
+
+/* palette */
+.swatches{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:clamp(1.8rem,3.5vw,2.4rem)}
+.swatch{display:flex;align-items:center;gap:.7rem}
+.swatch i{width:42px;height:42px;border-radius:50%;border:1px solid color-mix(in srgb, var(--drift) 60%, transparent)}
+.swatch span{display:flex;flex-direction:column;line-height:1.3;font-size:.9rem}
+.swatch b{font-family:var(--f-display);font-weight:640;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+
+/* lessons */
+.lessons{list-style:none;margin-top:clamp(1.8rem,3.5vw,2.4rem);display:grid;gap:0}
+@media (min-width:880px){.lessons{grid-template-columns:1fr 1fr;column-gap:2.5rem}}
+.lessons li{padding:1rem 0;border-top:1px solid color-mix(in srgb, var(--drift) 55%, transparent);display:flex;flex-direction:column;gap:.3rem}
+.lessons strong{font-family:var(--f-display);font-weight:680;font-variation-settings:'wdth' 86;text-transform:uppercase;font-size:.98rem;letter-spacing:.02em}
+.lessons span{font-size:.98rem;color:color-mix(in srgb, var(--ink) 80%, var(--drift))}
+.see-how{display:inline-block;margin-top:.4rem;font-family:var(--f-display);font-weight:600;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--glass)}
+.see-how:hover{text-decoration:underline}
+.cta{
+  display:inline-block;margin-top:clamp(1.6rem,3vw,2.2rem);
+  font-family:var(--f-display);font-weight:640;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink);border:1.5px solid var(--glass);padding:.85rem 1.4rem;border-radius:2px;
+  transition:background .3s ease,transform .3s ease;
+}
+.cta:hover,.cta:focus-visible{background:var(--glass);transform:translateY(-2px)}
+
+/* ---- Threshold additions ---- */
+.mini-board--bay{
+  background:repeating-linear-gradient(-45deg, transparent 0 3px, color-mix(in srgb, var(--kelp) 35%, transparent) 3px 4px);
+  border:1.5px solid var(--kelp);
+}
+.mini-board--bay::after{background:color-mix(in srgb, var(--kelp) 55%, transparent)}
+.hero-letter{
+  background:#1C1C1A;border-radius:4px;padding:clamp(1.8rem,5vw,3.2rem);
+  box-shadow:0 24px 50px -30px color-mix(in srgb, var(--ink) 55%, transparent);
+  display:flex;justify-content:center;
+}
+.th-card{
+  width:100%;max-width:440px;text-align:center;color:#F2EDE4;
+  border:1px solid rgba(201,169,110,.28);background:rgba(35,35,32,.75);
+  padding:clamp(1.8rem,4vw,2.6rem) clamp(1.2rem,3vw,2rem);
+}
+.th-seal{
+  width:14px;height:14px;border-radius:50%;margin:0 auto 1.4rem;
+  background:radial-gradient(circle at 35% 30%, #e6cfa0, #C9A96E 60%, #a98c58 100%);
+  box-shadow:0 0 14px rgba(201,169,110,.4);
+}
+.th-tag{font-family:'DM Sans',var(--f-display);font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(242,237,228,.5)}
+.th-name{font-family:'DM Serif Display',var(--f-body);font-style:italic;font-size:1.3rem;color:#C9A96E;margin:.4rem 0 1.4rem}
+.th-q{font-family:'DM Serif Display',var(--f-body);font-style:italic;font-size:clamp(1.25rem,1.1rem+.8vw,1.6rem);line-height:1.4;max-width:none;margin-inline:auto}
+.th-line{margin:1.6rem auto 0;height:1px;width:60%;background:rgba(201,169,110,.3)}
+.th-foot{margin:1rem auto 0;font-size:.82rem;color:rgba(242,237,228,.5);max-width:none}
+.picks{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:clamp(1.6rem,3vw,2.2rem)}
+.picks span{
+  font-family:var(--f-display);font-weight:560;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;
+  border:1px solid color-mix(in srgb, var(--drift) 60%, transparent);border-radius:2px;padding:.5rem .8rem;
+  color:color-mix(in srgb, var(--ink) 70%, var(--drift));
+}
+.picks span.live{border-color:var(--glass);color:var(--ink);background:color-mix(in srgb, var(--glass) 18%, transparent)}
+.picks span.next{border-style:dashed;border-color:var(--kelp);color:var(--kelp)}
+.legend{margin-top:1rem;font-size:.9rem;font-style:italic;color:color-mix(in srgb, var(--ink) 72%, var(--drift))}
+.status-grid{display:grid;grid-template-columns:1fr;gap:clamp(1.5rem,3vw,2.5rem);margin-top:clamp(1.8rem,3.5vw,2.4rem)}
+@media (min-width:880px){.status-grid{grid-template-columns:1fr 1fr}}
+.status-grid h3{font-size:1rem;letter-spacing:.02em}
+.status-grid ul{list-style:none;margin-top:.6rem}
+.status-grid li{padding:.55rem 0;border-top:1px solid color-mix(in srgb, var(--drift) 55%, transparent);font-size:1rem}
+
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Primary">
+  <a class="brand" href="index.html">Amanda Gall</a>
+  <a class="back" href="index.html#rack">&larr; Back to the rack</a>
+</nav>
+
+<div class="opening">
+<header class="page-head">
+  <div class="kicker">
+    <span class="mini-board mini-board--bay" aria-hidden="true"></span>
+    <span class="note">Board 02 · In the bay</span>
+  </div>
+  <h1>Threshold.</h1>
+  <p class="brandline">atthreshold.ca · Ceremonies for the transitions no one marks</p>
+  <p class="lede">There are ceremonies for the beginnings everyone sees: weddings, graduations,
+  the baby shower. Threshold is for the ones only you do. Three letters arrive at designed
+  moments across a life transition, an AI witness reflects back what it sees in each answer,
+  and a year later the capsule opens and you meet the person who wrote them. Retirement is
+  built end to end. The rest of the board is still being shaped.</p>
+  <div class="facts">
+    <div><span class="note">Format</span><strong>3 letters · 12 questions</strong></div>
+    <div><span class="note">The return</span><strong>One year later</strong></div>
+    <div><span class="note">Transitions mapped</span><strong>10</strong></div>
+    <div><span class="note">My role</span><strong>Product, design, copy, code</strong></div>
+  </div>
+  <a class="cta" href="https://atthreshold.ca" target="_blank" rel="noopener">See it in the wild ↗</a>
+</header>
+
+<figure>
+  <div class="hero-letter">
+    <div class="th-card" role="img" aria-label="The first question of Letter One, The Before, as it arrives in Threshold: What part of yourself do you leave in the car every morning before you walk in?">
+      <div class="th-seal"></div>
+      <p class="th-tag">Letter One · Question 1 of 4</p>
+      <p class="th-name">The Before</p>
+      <p class="th-q">What part of yourself do you leave in the car every morning before you walk in?</p>
+      <div class="th-line"></div>
+      <p class="th-foot">Answer, be witnessed, then seal it.</p>
+    </div>
+  </div>
+  <figcaption>The first question of the retirement letters, in the first-version styling. One question at a time, a few days apart, by email.</figcaption>
+</figure>
+</div>
+
+<main>
+
+  <!-- 01 -->
+  <section class="ps-section" id="how-it-works">
+    <div class="wrap">
+      <div class="ps-kicker"><span class="ps-num">01</span><span class="note">How it works</span></div>
+      <h2>Three letters, and each one arrives when it's time.</h2>
+      <p class="ps-lede">Each letter is four questions, sent one at a time. You answer from a
+      link in your inbox: no app, no account, no password to remember. After every answer,
+      Threshold reflects back what it saw before the answer is sealed.</p>
+      <ol class="steps">
+        <li><span class="note">Letter One</span><strong>The Before.</strong>
+        <span>Starts two weeks before the crossing. Written to the version of you that lived
+        inside the old chapter, while you're still in it.</span></li>
+        <li><span class="note">Letter Two</span><strong>The In Between.</strong>
+        <span>Arrives about three months after, when the vertigo hits. The truth of the strange
+        middle place, written to no one in particular.</span></li>
+        <li><span class="note">Letter Three</span><strong>The Arrival.</strong>
+        <span>Arrives at the one-year mark, when something has shifted. Then all three letters
+        are placed in the capsule.</span></li>
+      </ol>
+      <p class="ps-lede" style="margin-top:clamp(2rem,4vw,2.6rem)">Then comes the second
+      ceremony, the return. The capsule opens, you read back everything you wrote, and
+      Threshold reflects on the shape of the whole year before asking three new questions
+      drawn from your own words.</p>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="ps-section ps-section--foam" id="intentions">
+    <div class="wrap">
+      <div class="ps-kicker"><span class="ps-num">02</span><span class="note">Intentions</span></div>
+      <h2>What I was shaping for.</h2>
+      <p class="ps-lede">The same five principles I use on every board, applied to the moments
+      people go through quietly.</p>
+      <dl class="intent">
+        <div class="intent-row">
+          <dt><span class="note">Read the water</span>Mark the unmarked.</dt>
+          <dd>People show up for everyone else's milestones, and their own pass without a word.
+          Retiring alone, choosing not to have children, coming out at forty. The moment still
+          changes you. The gap isn't a missing app. It's a missing ritual.
+          <br><a class="see-how" href="how-i-work.html#read-the-water">See how I work →</a></dd>
+        </div>
+        <div class="intent-row">
+          <dt><span class="note">Shape for the rider</span>One question, then quiet.</dt>
+          <dd>Reflection doesn't survive a dashboard. So there's one question at a time, days
+          apart, behind a private link instead of a login. Once an answer is sealed, it stays
+          sealed. You can look back, but you can't edit who you were.
+          <br><a class="see-how" href="how-i-work.html#shape-for-the-rider">See how I work →</a></dd>
+        </div>
+        <div class="intent-row">
+          <dt><span class="note">Style is substance</span>A witness, not a cheerleader.</dt>
+          <dd>The AI's voice was designed as carefully as the interface. Warm, plain prose. It
+          never asks follow-up questions, never uses lists, never starts with "I," and never
+          tries to fix you. It reads what you actually wrote and reflects it back.
+          <br><a class="see-how" href="how-i-work.html#style-is-substance">See how I work →</a></dd>
+        </div>
+        <div class="intent-row">
+          <dt><span class="note">Paddle back out</span>One door open at a time.</dt>
+          <dd>The front door lists ten transitions, but only one leads anywhere yet. Retirement
+          was built end to end first. Every other choice says it's still being built and asks
+          if you want word when it opens, so demand shows me which door to build next.
+          <br><a class="see-how" href="how-i-work.html#paddle-back-out">See how I work →</a></dd>
+        </div>
+        <div class="intent-row">
+          <dt><span class="note">Surf what's in front of you</span>A solo build, start to finish.</dt>
+          <dd>Product, design, copy and code, with Claude as my technical partner. Plain HTML
+          and a handful of serverless functions, a free-tier database, and a daily schedule
+          doing the patient work of sending the right question on the right day.
+          <br><a class="see-how" href="how-i-work.html#surf-whats-in-front-of-you">See how I work →</a></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="ps-section" id="decisions">
+    <div class="wrap">
+      <div class="ps-kicker"><span class="ps-num">03</span><span class="note">Product decisions</span></div>
+      <h2>The calls that shaped the first version.</h2>
+      <p class="ps-lede">Including the ones still waiting their turn.</p>
+      <div class="table-wrap">
+        <table class="decision-table">
+          <thead>
+            <tr><th scope="col">Decision</th><th scope="col">Why</th><th scope="col">Call</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Email, not an app</th><td>A letter should arrive. The inbox is where letters already live, and nothing needs installing.</td><td><span class="verdict verdict--yes">Chosen</span></td></tr>
+            <tr><th scope="row">Private link, no login</th><td>A password is friction at exactly the wrong moment. Access is checked on the server, so the link stays private without an account.</td><td><span class="verdict verdict--yes">Chosen</span></td></tr>
+            <tr><th scope="row">The witnessed return</th><td>Without it, Threshold is a journaling app. The return is what makes it a ceremony, so it was non-negotiable.</td><td><span class="verdict verdict--yes">Chosen</span></td></tr>
+            <tr><th scope="row">Prefetch the year's reflection</th><td>It's generated while you reread your old letters, so there's no spinner at the emotional high point.</td><td><span class="verdict verdict--yes">Chosen</span></td></tr>
+            <tr><th scope="row">A return email that can't be missed</th><td>A question can be late. A once-a-year moment can't. The return check catches up if a day is skipped.</td><td><span class="verdict verdict--yes">Chosen</span></td></tr>
+            <tr><th scope="row">Ship the ceremony, then the look</th><td>The letters, the witness and the return had to work before the styling mattered. The visual design is being redone now.</td><td><span class="verdict verdict--no">Redesigning</span></td></tr>
+            <tr><th scope="row">Gift flow</th><td>The second door in: someone who sees what you're going through and wants it marked. Next to build.</td><td><span class="verdict verdict--no">Later</span></td></tr>
+            <tr><th scope="row">Card-fold filing animation</th><td>A beautiful sealing moment, but not one that should hold up the letters themselves.</td><td><span class="verdict verdict--no">Later</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="ps-section ps-section--foam" id="under-the-hood">
+    <div class="wrap">
+      <div class="ps-kicker"><span class="ps-num">04</span><span class="note">Under the hood</span></div>
+      <h2>A daily schedule doing the patient work.</h2>
+      <p class="ps-lede">Every morning, one check decides who is due their next question. Everything
+      else waits for the person to write.</p>
+      <ul class="pipeline" aria-label="Threshold delivery pipeline">
+        <li>Sign up<small>Transition date</small></li>
+        <li class="arrow" aria-hidden="true">→</li>
+        <li>Memory<small>Supabase</small></li>
+        <li class="arrow" aria-hidden="true">→</li>
+        <li>Timing<small>Daily Vercel cron</small></li>
+        <li class="arrow" aria-hidden="true">→</li>
+        <li>Delivery<small>Resend email</small></li>
+        <li class="arrow" aria-hidden="true">→</li>
+        <li>Witness<small>Anthropic API</small></li>
+        <li class="arrow" aria-hidden="true">→</li>
+        <li>Return<small>One year later</small></li>
+      </ul>
+      <div class="status-grid">
+        <div>
+          <h3>Built and running</h3>
+          <ul>
+            <li>Retirement sign-up flow and welcome email</li>
+            <li>All three letters, delivered on schedule</li>
+            <li>The witness, after every answer</li>
+            <li>The return: reread, the year's reflection, three new questions</li>
+            <li>Private access checked on the server</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Still in the bay</h3>
+          <ul>
+            <li>A second transition, written and tested in December</li>
+            <li>The gift flow</li>
+            <li>Placing the capsule, and a keepsake to keep</li>
+            <li>The capsule shelf, for every year that follows</li>
+            <li>The card-fold filing animation</li>
+            <li>A full visual redesign</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section class="ps-section" id="brand">
+    <div class="wrap">
+      <div class="ps-kicker"><span class="ps-num">05</span><span class="note">Brand &amp; UI</span></div>
+      <h2>The idea holds. The look is next.</h2>
+      <p class="ps-lede">The first version went dark, warm and gold: a room you'd want to write
+      in at night. It got the product working, but it doesn't yet feel like the ceremony it's
+      meant to be. The visual design is being reshaped over the coming weeks, so treat this
+      palette as a first sketch, not the finished board.</p>
+      <div class="swatches" aria-label="First-version palette">
+        <div class="swatch"><i style="background:#1C1C1A"></i><span><b>Midnight</b>#1C1C1A</span></div>
+        <div class="swatch"><i style="background:#C9A96E"></i><span><b>Seal gold</b>#C9A96E</span></div>
+        <div class="swatch"><i style="background:#F2EDE4"></i><span><b>Cream</b>#F2EDE4</span></div>
+        <div class="swatch"><i style="background:#232320"></i><span><b>Envelope</b>#232320</span></div>
+      </div>
+      <h3 style="margin-top:clamp(2.4rem,5vw,3.2rem);font-size:1rem">What are you crossing?</h3>
+      <div class="picks" aria-label="Transitions on the Threshold front door">
+        <span class="live">Retiring</span>
+        <span class="next">Becoming who you really are</span>
+        <span>Becoming a caregiver</span>
+        <span>A diagnosis, or a recovery</span>
+        <span>Choosing not to have children</span>
+        <span>Coming out</span>
+        <span>Moving somewhere new, alone</span>
+        <span>A friendship ending</span>
+        <span>A milestone birthday</span>
+        <span>Financial independence</span>
+        <span>Something else</span>
+      </div>
+      <p class="legend">Solid is open. Dashed is next. The rest are mapped and waiting.</p>
+    </div>
+  </section>
+
+  <!-- 06 -->
+  <section class="ps-section ps-section--foam" id="what-building-taught-me">
+    <div class="wrap">
+      <div class="ps-kicker"><span class="ps-num">06</span><span class="note">Read the water</span></div>
+      <h2>What the build taught me.</h2>
+      <p class="ps-lede">The interesting lessons weren't in the happy path.</p>
+      <ul class="lessons">
+        <li><strong>Check the lock, not the label</strong><span>A database rule named for private
+        access was quietly letting everything through. I found it in my own review before anyone
+        wrote a real answer, and moved every check to the server.</span></li>
+        <li><strong>The AI needs a style guide too</strong><span>Testing the return surfaced the
+        witness assuming a gender. One line in its instructions fixed it, and the voice guide got
+        a new rule.</span></li>
+        <li><strong>Not every moment is equal</strong><span>A missed weekly question is a small
+        loss. A missed once-a-year return is a broken promise. They needed different safety nets.</span></li>
+        <li><strong>Empty space is still space</strong><span>Hidden elements left invisible gaps
+        where a reflection replaced an answer. Rebuilding each screen whole, instead of hiding
+        parts of it, made the ceremony feel calm.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 07 -->
+  <section class="ps-section" id="whats-next">
+    <div class="wrap">
+      <div class="ps-kicker"><span class="ps-num">07</span><span class="note">Conditions ahead</span></div>
+      <h2>Next swell: a second door.</h2>
+      <p class="ps-lede">Retirement proved the shape works. In December, the same three letters
+      get rewritten for a second transition, becoming who you really are, and go to their first
+      real writer while she is still in her "before." The test isn't whether the code holds up.
+      It's whether the letters land for a crossing that isn't about work at all. After that,
+      the gift flow, because the people who most need a ceremony are rarely the ones who will
+      give themselves one.</p>
+    </div>
+  </section>
+
+</main>
+
+<hr class="rule" style="width:var(--content);margin-inline:auto">
+
+<footer class="ps-foot wrap">
+  <p>Want the longer story, or to write your own letters? <a class="inline" href="index.html#contact">Get in touch</a> or <a class="inline" href="https://atthreshold.ca" target="_blank" rel="noopener">visit Threshold</a>.</p>
+  <a class="back" href="index.html#rack">&larr; Back to the rack</a>
+</footer>
+
+</body>
+</html>
