@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Self Check-In: Amanda Gall</title>
+<meta name="description" content="Board 01: Self Check-In. Curated real-world half-days for people running on empty, delivered one text message at a time. How it works, the intentions behind it, and the decisions that shaped it.">
+<meta property="og:title" content="Self Check-In: Amanda Gall">
+<meta property="og:description" content="Curated real-world half-days for people running on empty, delivered one text message at a time.">
+<meta property="og:image" content="https://www.amandagall.ca/images/paddle-dispatch-dashboard.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@10..48,75..100,200..800&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --sand:#F0EBE3;
+  --ink:#1F3340;
+  --glass:#6B9E9B;
+  --foam:#D6E8E4;
+  --drift:#B5A99A;
+  --kelp:#4A5A45;
+
+  --f-display:'Bricolage Grotesque', sans-serif;
+  --f-body:'Newsreader', Georgia, serif;
+  --t-h1:clamp(2.6rem, 7vw, 5.6rem);
+  --t-h2:clamp(2.1rem, 5.2vw, 3.4rem);
+  --t-h3:clamp(1.5rem, 3vw, 2.1rem);
+  --t-body:clamp(1.05rem, 0.95rem + 0.35vw, 1.2rem);
+  --t-note:0.72rem;
+
+  --space-section:clamp(4.5rem, 10vw, 8rem);
+  --gutter:clamp(1.25rem, 4vw, 3rem);
+  --content:min(1180px, 100% - 2*var(--gutter));
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{
+  background:var(--sand);color:var(--ink);
+  font-family:var(--f-body);font-size:var(--t-body);font-weight:400;line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--foam);color:var(--ink)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--glass);outline-offset:4px;border-radius:2px}
+h1,h2,h3{
+  font-family:var(--f-display);font-variation-settings:'wdth' 86;font-weight:760;
+  line-height:0.98;letter-spacing:-0.015em;text-transform:uppercase;
+}
+p{max-width:34em;text-wrap:pretty}
+.note{
+  font-family:var(--f-display);font-variation-settings:'wdth' 94;font-weight:520;
+  font-size:var(--t-note);letter-spacing:0.16em;text-transform:uppercase;color:var(--drift);
+  line-height:1.7;
+}
+
+/* nav */
+.nav{
+  position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
+  padding:1rem var(--gutter);background:color-mix(in srgb, var(--sand) 90%, transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 1px 0 color-mix(in srgb, var(--drift) 45%, transparent);
+}
+.brand{
+  font-family:var(--f-display);font-weight:740;font-variation-settings:'wdth' 86;
+  text-transform:uppercase;letter-spacing:0.02em;font-size:1rem;
+}
+.back{
+  font-family:var(--f-display);font-weight:540;font-size:0.82rem;
+  letter-spacing:0.1em;text-transform:uppercase;color:var(--glass);
+}
+.back:hover{text-decoration:underline}
+
+/* layout */
+.wrap{width:var(--content);margin-inline:auto}
+.rule{border:0;border-top:1px solid var(--drift);opacity:.55}
+
+/* page header */
+.page-head{padding:clamp(3.5rem,9vw,7rem) 0 clamp(2rem,5vw,3rem)}
+.page-head .kicker{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
+.mini-board{
+  width:14px;height:42px;background:var(--glass);position:relative;
+  border-radius:50% 50% 3px 3px / 22% 22% 2% 2%;
+}
+.mini-board::after{
+  content:'';position:absolute;left:50%;top:6%;bottom:4%;width:1px;transform:translateX(-50%);
+  background:color-mix(in srgb, var(--ink) 28%, var(--glass));
+}
+.page-head h1{font-size:clamp(2.6rem,6vw,4.8rem);max-width:11em;margin-top:1rem;line-height:.94}
+.page-head .brandline{
+  margin-top:1rem;font-family:var(--f-display);font-weight:560;font-size:.85rem;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--kelp);
+}
+.page-head .lede{
+  margin-top:1.4rem;font-size:clamp(1.1rem,1rem+0.5vw,1.4rem);line-height:1.55;max-width:34em;
+  color:color-mix(in srgb, var(--ink) 88%, var(--drift));
+}
+.facts{
+  display:flex;flex-wrap:wrap;gap:.6rem 2.4rem;margin-top:clamp(1.8rem,4vw,2.6rem);
+}
+.facts div{display:flex;flex-direction:column;gap:.15rem}
+.facts strong{
+  font-family:var(--f-display);font-weight:680;font-variation-settings:'wdth' 86;
+  text-transform:uppercase;font-size:1rem;letter-spacing:.02em;
+}
+
+/* opening: copy beside the hero shot */
+.opening{
+  width:var(--content);margin-inline:auto;display:grid;grid-template-columns:1fr;
+  gap:clamp(2rem,5vw,4rem);align-items:center;
+  padding:clamp(3rem,8vw,6rem) 0 clamp(2.5rem,6vw,4.5rem);
+}
+@media (min-width:960px){.opening{grid-template-columns:1.05fr 1fr}}
+.opening .page-head{padding:0}
+.hero-shot img{
+  width:100%;border-radius:4px;
+  box-shadow:0 24px 50px -30px color-mix(in srgb, var(--ink) 55%, transparent);
+}
+figcaption{
+  margin-top:.7rem;font-size:.85rem;font-style:italic;max-width:none;
+  color:color-mix(in srgb, var(--ink) 72%, var(--drift));
+}
+
+/* sections */
+.ps-section{padding:clamp(3rem,7vw,5.5rem) 0;scroll-margin-top:5.5rem}
+.ps-section--foam{background:var(--foam)}
+.ps-kicker{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.ps-num{font-family:var(--f-display);font-weight:680;color:var(--glass);font-size:.85rem;letter-spacing:.08em}
+.ps-section h2{font-size:var(--t-h3);margin-top:.6rem;max-width:18em}
+.ps-lede{
+  margin-top:1rem;font-style:italic;font-size:clamp(1.05rem,1rem+0.3vw,1.25rem);max-width:36em;
+  color:color-mix(in srgb, var(--ink) 88%, var(--drift));
+}
+
+/* photo grids */
+.shots{display:grid;grid-template-columns:1fr;gap:clamp(1.2rem,3vw,2rem);margin-top:clamp(2rem,4vw,2.8rem)}
+@media (min-width:760px){
+  .shots--two{grid-template-columns:1fr 1fr;align-items:start}
+  .shots--wide-left{grid-template-columns:1.45fr 1fr;align-items:start}
+}
+.shots img{
+  width:100%;border-radius:4px;
+  border:1px solid color-mix(in srgb, var(--drift) 45%, transparent);
+  box-shadow:0 14px 30px -20px color-mix(in srgb, var(--ink) 45%, transparent);
+}
+.shots a{display:block;cursor:zoom-in}
+
+/* intentions list */
+.intent{margin-top:clamp(2.2rem,5vw,3.4rem)}
+.intent-row{
+  display:grid;grid-template-columns:1fr;gap:.5rem;
+  padding-block:clamp(1.3rem,3vw,2rem);
+  border-top:1px solid color-mix(in srgb, var(--drift) 60%, transparent);
+}
+.intent-row:last-child{border-bottom:1px solid color-mix(in srgb, var(--drift) 60%, transparent)}
+@media (min-width:880px){
+  .intent-row{grid-template-columns:repeat(12,1fr);gap:2rem}
+  .intent-row dt{grid-column:1/5}
+  .intent-row dd{grid-column:5/12}
+}
+.intent-row dt{
+  font-family:var(--f-display);font-weight:680;font-variation-settings:'wdth' 86;
+  text-transform:uppercase;font-size:clamp(1.05rem,2vw,1.4rem);letter-spacing:-0.01em;line-height:1.1;
+}
+.intent-row dt .note{display:block;margin-bottom:.35rem}
+.intent-row dd{font-size:clamp(1.02rem,.95rem+.3vw,1.15rem)}
+
+/* decision table */
+.table-wrap{margin-top:clamp(1.8rem,3.5vw,2.4rem);overflow-x:auto;border:1px solid color-mix(in srgb, var(--drift) 60%, transparent);border-radius:4px}
+.decision-table{width:100%;border-collapse:collapse;min-width:640px;background:color-mix(in srgb, var(--sand) 40%, white)}
+.decision-table th,.decision-table td{
+  text-align:left;padding:.7rem .9rem;font-size:.9rem;line-height:1.45;
+  border-bottom:1px solid color-mix(in srgb, var(--drift) 40%, transparent);vertical-align:top;
+}
+.decision-table thead th{
+  font-family:var(--f-display);font-weight:640;font-size:.72rem;letter-spacing:.06em;
+  text-transform:uppercase;background:color-mix(in srgb, var(--foam) 70%, var(--sand));
+  border-bottom:1.5px solid var(--glass);
+}
+.decision-table tbody th[scope="row"]{
+  font-family:var(--f-display);font-weight:600;font-size:.82rem;white-space:nowrap;
+}
+.decision-table tbody tr:last-child th,.decision-table tbody tr:last-child td{border-bottom:none}
+.verdict{font-family:var(--f-display);font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.verdict--yes{color:var(--glass)}
+.verdict--no{color:var(--drift)}
+
+/* collections */
+.collections{
+  list-style:none;display:grid;grid-template-columns:1fr;gap:0;
+  margin-top:clamp(1.6rem,3vw,2.2rem);
+}
+@media (min-width:720px){.collections{grid-template-columns:1fr 1fr;column-gap:2.5rem}}
+.collections li{
+  padding:.85rem 0;border-top:1px solid color-mix(in srgb, var(--drift) 55%, transparent);
+  display:flex;flex-direction:column;gap:.15rem;
+}
+.collections strong{
+  font-family:var(--f-display);font-weight:680;font-variation-settings:'wdth' 86;
+  text-transform:uppercase;font-size:.98rem;letter-spacing:.02em;
+}
+.collections span{font-size:.95rem;color:color-mix(in srgb, var(--ink) 78%, var(--drift))}
+
+footer.ps-foot{padding:clamp(3rem,7vw,4.5rem) 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.2rem;align-items:baseline}
+footer.ps-foot p{font-style:italic;color:color-mix(in srgb, var(--ink) 75%, var(--drift))}
+footer.ps-foot a.inline{color:var(--glass);text-decoration:underline}
+
+/* ---- Self Check-In additions ---- */
+.hero-sms{
+  background:var(--ink);border-radius:4px;padding:clamp(1.5rem,4vw,2.6rem);
+  box-shadow:0 24px 50px -30px color-mix(in srgb, var(--ink) 55%, transparent);
+  display:flex;justify-content:center;
+}
+.sms{
+  background:#FDFDFB;border-radius:18px;width:100%;
+  padding:clamp(1.1rem,2.5vw,1.6rem);max-width:420px;
+  display:flex;flex-direction:column;gap:.65rem;
+  box-shadow:0 24px 60px -30px rgba(0,0,0,.55);
+}
+.sms .stamp{text-align:center;margin-block:.2rem;color:#9A9A98}
+.bubble{
+  font-family:var(--f-body);font-size:.95rem;line-height:1.45;max-width:88%;
+  padding:.65rem .95rem;border-radius:18px;
+}
+.bubble.in{background:#ECECEE;color:#1F2933;align-self:flex-start;border-bottom-left-radius:5px}
+.bubble.out{background:#0A84FF;color:#fff;align-self:flex-end;border-bottom-right-radius:5px;letter-spacing:.04em}
+
+/* how it works steps */
+.steps{list-style:none;display:grid;grid-template-columns:1fr;gap:0;margin-top:clamp(2rem,4vw,2.8rem);counter-reset:step}
+@media (min-width:880px){.steps{grid-template-columns:repeat(3,1fr);column-gap:2.5rem}}
+.steps li{padding:1.2rem 0;border-top:1.5px solid var(--glass);display:flex;flex-direction:column;gap:.5rem}
+.steps strong{
+  font-family:var(--f-display);font-weight:680;font-variation-settings:'wdth' 86;
+  text-transform:uppercase;font-size:1.05rem;letter-spacing:.01em;line-height:1.15;
+}
+.steps span{font-size:1rem;color:color-mix(in srgb, var(--ink) 82%, var(--drift))}
+
+/* pipeline */
+.pipeline{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;margin-top:clamp(1.8rem,3.5vw,2.4rem);align-items:center}
+.pipeline li{
+  font-family:var(--f-display);font-weight:600;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;
+  background:var(--sand);border:1px solid color-mix(in srgb, var(--drift) 60%, transparent);
+  border-radius:2px;padding:.55rem .8rem;display:flex;flex-direction:column;gap:.1rem;
+}
+.pipeline li small{font-family:var(--f-body);font-weight:400;font-size:.8rem;letter-spacing:0;text-transform:none;color:color-mix(in srgb, var(--ink) 72%, var(--drift))}
+.pipeline .arrow{background:none;border:0;padding:0;color:var(--glass);font-size:1rem}
+
+/* phone screenshots */
+.shots--four{grid-template-columns:1fr 1fr}
+@media (min-width:900px){.shots--four{grid-template-columns:repeat(4,1fr)}}
+
+/* palette */
+.swatches{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:clamp(1.8rem,3.5vw,2.4rem)}
+.swatch{display:flex;align-items:center;gap:.7rem}
+.swatch i{width:42px;height:42px;border-radius:50%;border:1px solid color-mix(in srgb, var(--drift) 60%, transparent)}
+.swatch span{display:flex;flex-direction:column;line-height:1.3;font-size:.9rem}
+.swatch b{font-family:var(--f-display);font-weight:640;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+
+/* lessons */
+.lessons{list-style:none;margin-top:clamp(1.8rem,3.5vw,2.4rem);display:grid;gap:0}
+@media (min-width:880px){.lessons{grid-template-columns:1fr 1fr;column-gap:2.5rem}}
+.lessons li{padding:1rem 0;border-top:1px solid color-mix(in srgb, var(--drift) 55%, transparent);display:flex;flex-direction:column;gap:.3rem}
+.lessons strong{font-family:var(--f-display);font-weight:680;font-variation-settings:'wdth' 86;text-transform:uppercase;font-size:.98rem;letter-spacing:.02em}
+.lessons span{font-size:.98rem;color:color-mix(in srgb, var(--ink) 80%, var(--drift))}
+.see-how{display:inline-block;margin-top:.4rem;font-family:var(--f-display);font-weight:600;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--glass)}
+.see-how:hover{text-decoration:underline}
+.cta{
+  display:inline-block;margin-top:clamp(1.6rem,3vw,2.2rem);
+  font-family:var(--f-display);font-weight:640;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink);border:1.5px solid var(--glass);padding:.85rem 1.4rem;border-radius:2px;
+  transition:background .3s ease,transform .3s ease;
+}
+.cta:hover,.cta:focus-visible{background:var(--glass);transform:translateY(-2px)}
+
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Primary">
+  <a class="brand" href="index.html">Amanda Gall</a>
+  <a class="back" href="index.html#rack">&larr; Back to the rack</a>
+</nav>
+
+<div class="opening">
+<header class="page-head">
+  <div class="kicker">
+    <span class="mini-board" aria-hidden="true"></span>
+    <span class="note">Board 01 · In the water</span>
+  </div>
+  <h1>Self Check&#8209;In.</h1>
+  <p class="brandline">Hamilton, Ontario · Curated half-days, delivered by text</p>
+  <p class="lede">A wellness product with no app to download, on purpose. You tell it
+  how you're feeling and how you'd like to feel instead. It builds you a real
+  itinerary around your city and sends it one stop at a time, by text, like a
+  thoughtful friend who plans well. The first board on the rack, and the one that
+  taught me to ship without a team.</p>
+  <div class="facts">
+    <div><span class="note">Format</span><strong>Half-day · by SMS</strong></div>
+    <div><span class="note">Emotional profiles</span><strong>13</strong></div>
+    <div><span class="note">Engineering spend</span><strong>$0</strong></div>
+    <div><span class="note">My role</span><strong>Product, brand, UI</strong></div>
+  </div>
+  <a class="cta" href="https://selfcheck-in.ca" target="_blank" rel="noopener">See it in the wild ↗</a>
+</header>
+
+<figure>
+  <div class="hero-sms">
+    <div class="sms" role="img" aria-label="A real Self Check-In text thread: the person replies NEXT and receives stop two, an invitation to slow down at a pair of sister shops selling books and art supplies">
+      <span class="note stamp">Tuesday 11:04am</span>
+      <p class="bubble in">Reply NEXT when you're ready to move on.</p>
+      <p class="bubble out">NEXT</p>
+      <p class="bubble in">This one is for slowing your hands down.<br><br>
+      Head to King West Books + Mixed Media in Westdale: two sister shops side by
+      side, books next door to art supplies and the kind of stationery worth slowing
+      down for.<br><br>
+      Walk between them slowly. Pick things up. Feel the weight of them. If something
+      calls to you, it's probably meant to come with you.</p>
+    </div>
+  </div>
+  <figcaption>A real stop from a real experience. No app, no login, no feed. Just the next place to be.</figcaption>
+</figure>
+</div>
+
+<main>
+
+  <!-- 01 -->
+  <section class="ps-section" id="how-it-works">
+    <div class="wrap">
+      <div class="ps-kicker"><span class="ps-num">01</span><span class="note">How it works</span></div>
+      <h2>Three moves, and the person only makes one of them.</h2>
+      <p class="ps-lede">Most wellness products ask you to open another app and stare at
+      another screen. Self Check-In sends you back out into the world, and does the
+      planning so you don't have to.</p>
+      <ol class="steps">
+        <li><span class="note">You</span><strong>Say how you feel, and how you want to feel.</strong>
+        <span>A short intake that reads like a friend checking in, not a form. Every answer
+        quietly does a second job: it places you in one of thirteen emotional profiles.</span></li>
+        <li><span class="note">Us</span><strong>Get a day shaped around that.</strong>
+        <span>A half-day arc of named places in your city, chosen for where you are and
+        where you want to land. At most one thing is booked ahead; the rest is walk-in.</span></li>
+        <li><span class="note">The day</span><strong>Receive it one text at a time.</strong>
+        <span>Each stop arrives when you reply NEXT, with a small prompt for what to notice
+        there. You never see the whole plan, so there's nothing to manage.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="ps-section ps-section--foam" id="intentions">
+    <div class="wrap">
+      <div class="ps-kicker"><span class="ps-num">02</span><span class="note">Intentions</span></div>
+      <h2>What I was shaping for.</h2>
+      <p class="ps-lede">The same five principles I use on every board, applied to a
+      product for people who are running on empty.</p>
+      <dl class="intent">
+        <div class="intent-row">
+          <dt><span class="note">Read the water</span>Get off the screen.</dt>
+          <dd>Burnout isn't fixed by another notification. The interface is a text thread
+          on purpose: no download, no account, no feed to scroll. The product disappears so
+          the day can show up.
+          <br><a class="see-how" href="how-i-work.html#read-the-water">See how I work →</a></dd>
+        </div>
+        <div class="intent-row">
+          <dt><span class="note">Shape for the rider</span>Ask like a friend, sort like a system.</dt>
+          <dd>Every intake question had to feel gentle and still produce structured data.
+          Follow-ups only appear when they apply, contact details come last, and if a
+          question ever needed a tooltip, the question got rewritten.
+          <br><a class="see-how" href="how-i-work.html#shape-for-the-rider">See how I work →</a></dd>
+        </div>
+        <div class="intent-row">
+          <dt><span class="note">Style is substance</span>Specific beats soothing.</dt>
+          <dd>Named shops, the counter seat, the dish to order, the song to queue before you
+          walk in. Hyper-specific copy is what makes a day feel curated rather than generic,
+          and the same warm, plain voice carries all the way down to the disclaimer.
+          <br><a class="see-how" href="how-i-work.html#style-is-substance">See how I work →</a></dd>
+        </div>
+        <div class="intent-row">
+          <dt><span class="note">Paddle back out</span>Do it by hand first.</dt>
+          <dd>The first experiences ran on manual texts, with me watching a phone for hours.
+          That surfaced the real decision logic before I automated any of it, and made it
+          obvious exactly when manual stopped working.
+          <br><a class="see-how" href="how-i-work.html#paddle-back-out">See how I work →</a></dd>
+        </div>
+        <div class="intent-row">
+          <dt><span class="note">Surf what's in front of you</span>Build without a team.</dt>
+          <dd>No developer and no budget to hire one before the idea was proven. So I built
+          the SMS flow, the profile logic and the dispatch system myself, with Claude as my
+          technical partner. Weeks to a first real test, not months.
+          <br><a class="see-how" href="how-i-work.html#surf-whats-in-front-of-you">See how I work →</a></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="ps-section" id="decisions">
+    <div class="wrap">
+      <div class="ps-kicker"><span class="ps-num">03</span><span class="note">Product decisions</span></div>
+      <h2>The calls that shaped version one.</h2>
+      <p class="ps-lede">Including the ones I put down on purpose.</p>
+      <div class="table-wrap">
+        <table class="decision-table">
+          <thead>
+            <tr><th scope="col">Decision</th><th scope="col">Why</th><th scope="col">Call</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">SMS, not an app</th><td>Zero install friction, and nothing to open that looks like more work.</td><td><span class="verdict verdict--yes">Chosen</span></td></tr>
+            <tr><th scope="row">Reveal one stop at a time</th><td>Surprise keeps people present, and a hidden plan is a plan you can't overthink.</td><td><span class="verdict verdict--yes">Chosen</span></td></tr>
+            <tr><th scope="row">Intake after payment</th><td>The questions and the profile logic behind them are the secret sauce. Showing them up front would give the method away.</td><td><span class="verdict verdict--yes">Chosen</span></td></tr>
+            <tr><th scope="row">One pre-booked anchor, max</th><td>Reservations only where capacity is fixed. Everything else stays walk-in, so the day can bend.</td><td><span class="verdict verdict--yes">Chosen</span></td></tr>
+            <tr><th scope="row">Location question</th><td>Added after launch. Some testers hated crossing town; others wanted somewhere new. That's a personality signal, so now it's asked.</td><td><span class="verdict verdict--yes">Added</span></td></tr>
+            <tr><th scope="row">Terracotta accent</th><td>Too close to a competitor's brand. Swapped for a warm slate.</td><td><span class="verdict verdict--no">Dropped</span></td></tr>
+            <tr><th scope="row">48-hour follow-up text</th><td>Another question days later felt like asking too much of someone who'd just rested.</td><td><span class="verdict verdict--no">Dropped</span></td></tr>
+            <tr><th scope="row">Re-send intake closer to the day</th><td>A real gap: feelings change in the weeks between booking and the day itself. Parked to get a clean read on version one first.</td><td><span class="verdict verdict--no">Later</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="ps-section ps-section--foam" id="under-the-hood">
+    <div class="wrap">
+      <div class="ps-kicker"><span class="ps-num">04</span><span class="note">Under the hood</span></div>
+      <h2>From a phone in my hand to a dispatch board.</h2>
+      <p class="ps-lede">Manual texting worked for one person at a time and stopped working
+      the moment it was two. So I automated delivery ahead of schedule, then built a
+      dispatch view on top of it.</p>
+      <ul class="pipeline" aria-label="Delivery pipeline">
+        <li>Intake<small>Tally form</small></li>
+        <li class="arrow" aria-hidden="true">→</li>
+        <li>Memory<small>Airtable profiles</small></li>
+        <li class="arrow" aria-hidden="true">→</li>
+        <li>Sending<small>Twilio SMS</small></li>
+        <li class="arrow" aria-hidden="true">→</li>
+        <li>Replies<small>Vercel webhook</small></li>
+        <li class="arrow" aria-hidden="true">→</li>
+        <li>Oversight<small>Dispatch dashboard</small></li>
+      </ul>
+      <div class="shots shots--two">
+        <figure>
+          <a href="images/paddle-dispatch-dashboard.jpg" target="_blank" rel="noopener"><img src="images/paddle-dispatch-dashboard.jpg" width="1920" height="1080" loading="lazy"
+               alt="Self Check-In dispatch dashboard showing real-time SMS advancement across active experiences"></a>
+          <figcaption>Every active experience at a glance, with Hold and Reply controls.</figcaption>
+        </figure>
+        <figure>
+          <a href="images/paddle-stalled-alert.jpg" target="_blank" rel="noopener"><img src="images/paddle-stalled-alert.jpg" width="1920" height="1080" loading="lazy"
+               alt="iPhone SMS conversation flagged as stalled for over 90 minutes"></a>
+          <figcaption>The failure mode it fixed: a thread gone quiet, now flagged instead of guessed at.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section class="ps-section" id="brand">
+    <div class="wrap">
+      <div class="ps-kicker"><span class="ps-num">05</span><span class="note">Brand &amp; UI</span></div>
+      <h2>Warm, plain, a little literary.</h2>
+      <p class="ps-lede">Editorial minimalism that gives permission instead of
+      instructions. Brief is a feature. The site says "genuinely small" because it is.</p>
+      <div class="swatches" aria-label="Brand palette">
+        <div class="swatch"><i style="background:#F8F0E3"></i><span><b>Parchment</b>#F8F0E3</span></div>
+        <div class="swatch"><i style="background:#2C2820"></i><span><b>Ink</b>#2C2820</span></div>
+        <div class="swatch"><i style="background:#6B7B8D"></i><span><b>Warm slate</b>#6B7B8D</span></div>
+        <div class="swatch"><i style="background:#787362"></i><span><b>Greige</b>#787362</span></div>
+      </div>
+      <div class="shots shots--four">
+        <figure>
+          <a href="images/style-pricing-page.png" target="_blank" rel="noopener"><img src="images/style-pricing-page.png" width="986" height="1732" loading="lazy"
+               alt="Self Check-In pricing page showing the half-day experience price, a customer testimonial, and the footer disclaimer"></a>
+          <figcaption>Pricing: one offer, one testimonial.</figcaption>
+        </figure>
+        <figure>
+          <a href="images/style-genuinely-small.png" target="_blank" rel="noopener"><img src="images/style-genuinely-small.png" width="912" height="1736" loading="lazy"
+               alt="Dark section reading 'Self Check-In is bootstrapped, independent, and genuinely small'"></a>
+          <figcaption>The founder story, without the polish.</figcaption>
+        </figure>
+        <figure>
+          <a href="images/style-post-intake-confirmation.png" target="_blank" rel="noopener"><img src="images/style-post-intake-confirmation.png" width="838" height="1740" loading="lazy"
+               alt="Post-intake confirmation screen reading 'You're in good hands' with the disclaimer repeated ahead of the confirmation message"></a>
+          <figcaption>After intake: "You're in good hands."</figcaption>
+        </figure>
+        <figure>
+          <a href="images/style-footer-disclaimer.png" target="_blank" rel="noopener"><img src="images/style-footer-disclaimer.png" width="1074" height="1730" loading="lazy"
+               alt="Closing footer section with the 'A half-day is enough to feel different' CTA and the full disclaimer text"></a>
+          <figcaption>The disclaimer, in the same voice as everything else.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 -->
+  <section class="ps-section ps-section--foam" id="what-testers-taught-me">
+    <div class="wrap">
+      <div class="ps-kicker"><span class="ps-num">06</span><span class="note">Read the water</span></div>
+      <h2>What the first riders told me.</h2>
+      <p class="ps-lede">Two full experiences, debriefed stop by stop. The surprises and
+      the prompts landed. The geography didn't, yet.</p>
+      <ul class="lessons">
+        <li><strong>The prompts are the product</strong><span>Small instructions, like a song to
+        queue or a first bite to notice, were what people remembered. Keep them, and keep them specific.</span></li>
+        <li><strong>Travel breaks the spell</strong><span>Zigzagging across the city turned a held
+        day into a list of places. Stops now stay in a tight corridor.</span></li>
+        <li><strong>Give an end time, not a duration</strong><span>"Stay as late as 11:30" is easier
+        to hold than "60 to 90 minutes here," especially for someone already tired.</span></li>
+        <li><strong>Tell me the night before</strong><span>Packing notes belong in the evening
+        message, not the morning one, so nobody is scrambling at the door.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 07 -->
+  <section class="ps-section" id="whats-next">
+    <div class="wrap">
+      <div class="ps-kicker"><span class="ps-num">07</span><span class="note">Conditions ahead</span></div>
+      <h2>Next swell: gifts and employers.</h2>
+      <p class="ps-lede">The people who most need a day like this are the least likely to
+      book one for themselves. So the next build is a gift-first front door, where someone
+      buys the day and the recipient does their own intake, plus positioning Self Check-In
+      as something employers can cover through wellness spending accounts. The number I'm
+      watching isn't gifts sold. It's gifts redeemed.</p>
+    </div>
+  </section>
+
+</main>
+
+<hr class="rule" style="width:var(--content);margin-inline:auto">
+
+<footer class="ps-foot wrap">
+  <p>Want the longer story, or to try a day? <a class="inline" href="index.html#contact">Get in touch</a> or <a class="inline" href="https://selfcheck-in.ca" target="_blank" rel="noopener">visit Self Check-In</a>.</p>
+  <a class="back" href="index.html#rack">&larr; Back to the rack</a>
+</footer>
+
+</body>
+</html>
